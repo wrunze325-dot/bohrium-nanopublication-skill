@@ -1,0 +1,554 @@
+{
+  "schema": "nanopublication/result/v1",
+  "case_id": "example-synthetic-001",
+  "task": "把合成示例论文拆成可核验的科研断言，并给出与证据、来源的对应关系（示例，用于展示结果结构）",
+  "output_contract": {
+    "fields": [
+      "nanopublications",
+      "evidence",
+      "provenance",
+      "coverage",
+      "conflicts",
+      "uncertainties",
+      "status",
+      "status_reason"
+    ],
+    "note": "示例合同：真实案例的 output_contract 由 /input/case.json 给出，本字段为回显"
+  },
+  "source": {
+    "source_id": "src:wafer-steelmesh-2025",
+    "title": "SteelMesh-Net: A Lightweight Convolutional Baseline for Wafer-Map Defect Classification",
+    "authors": [
+      "A. Example",
+      "B. Sample"
+    ],
+    "year": 2025,
+    "version": "synthetic-2025-11-27",
+    "version_type": "dataset_release",
+    "doi": null,
+    "arxiv": null,
+    "url": null,
+    "venue": "Synthetic Materials for Skill Self-Test",
+    "material_path": "examples/sample_source.md",
+    "sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147"
+  },
+  "coverage": {
+    "scope": "sections:1-7",
+    "included_sections": [
+      "1. Abstract",
+      "2. Background",
+      "3. Data",
+      "4. Method",
+      "5. Results",
+      "6. Discussion",
+      "7. Limitations"
+    ],
+    "excluded_sections": [
+      "Metadata (synthetic)",
+      "This document is synthetic (notice)",
+      "8. Conclusion"
+    ],
+    "reason": "元数据块与合成声明不含科研断言；结论段是普适表述，其实质内容已由 NP019 覆盖，故不重复抽取"
+  },
+  "nanopublications": [
+    {
+      "id": "NP009",
+      "assertion": "SteelMesh-Net 是参数量 120 万的轻量卷积网络",
+      "claim_type": "result",
+      "source_candidate_id": "CAND0011",
+      "derived_from": [
+        "CAND0011"
+      ],
+      "subject": {
+        "text": "SteelMesh-Net",
+        "id": "local:steelmesh_net"
+      },
+      "predicate": "has_property",
+      "predicate_surface": "a lightweight convolutional network with 1.2 million parameters",
+      "object": {
+        "text": "1.2 million parameters",
+        "id": "local:value_params_1_2m"
+      },
+      "qualifiers": {
+        "scope": null,
+        "population": null,
+        "conditions": null,
+        "comparator": "与 ResNet-18 对比（原文未给其参数量）",
+        "time": null,
+        "location": null,
+        "units": "million parameters",
+        "other": null
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p003",
+          "page": 1,
+          "quote": "a lightweight convolutional network with 1.2 million parameters",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "再短只剩 lightweight，会丢掉 1.2M 这个可核验的量",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "摘要在同一短语里给出定性说法与参数量"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP011",
+      "assertion": "在 900 张图的留出测试集上，SteelMesh-Net 的 top-1 准确率比 ResNet-18 高 1.3 个百分点",
+      "claim_type": "result",
+      "source_candidate_id": "CAND0028",
+      "derived_from": [
+        "CAND0028"
+      ],
+      "subject": {
+        "text": "SteelMesh-Net",
+        "id": "local:steelmesh_net"
+      },
+      "predicate": "outperforms",
+      "predicate_surface": "outperforms ResNet-18 by 1.3 accuracy points",
+      "object": {
+        "text": "ResNet-18",
+        "id": "local:resnet18"
+      },
+      "qualifiers": {
+        "scope": "留出测试集（held-out test split of 900 maps）",
+        "population": null,
+        "conditions": "同一训练配方与输入分辨率",
+        "comparator": "ResNet-18",
+        "time": null,
+        "location": null,
+        "units": "accuracy points (top-1)",
+        "other": null
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p007",
+          "page": 1,
+          "quote": "On the held-out test split of 900 maps, SteelMesh-Net outperforms ResNet-18 by 1.3 accuracy points.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "再短会丢掉 900 张图的评测集限定或 1.3 的差值，两者都是判断该断言真假所必需",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "正文同句给出评测集、对比模型与差值"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP012",
+      "assertion": "当图中缺陷簇多于 3 个时，上述准确率优势下降到 0.2 个百分点",
+      "claim_type": "result",
+      "source_candidate_id": "CAND0029",
+      "derived_from": [
+        "CAND0029"
+      ],
+      "subject": {
+        "text": "The improvement",
+        "id": "local:accuracy_gain"
+      },
+      "predicate": "decreases",
+      "predicate_surface": "falls to 0.2 accuracy points on maps that contain more than three defect clusters",
+      "object": {
+        "text": "0.2 accuracy points",
+        "id": "local:value_0_2_points"
+      },
+      "qualifiers": {
+        "scope": "留出测试集",
+        "population": "缺陷簇多于 3 个的 wafer map",
+        "conditions": "图中缺陷簇多于 3 个",
+        "comparator": "ResNet-18",
+        "time": null,
+        "location": null,
+        "units": "accuracy points",
+        "other": "该下降相对 NP011 的 1.3 个百分点而言"
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p007",
+          "page": 1,
+          "quote": "The improvement falls to 0.2 accuracy points on maps that contain more than three defect clusters.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "条件（多于 3 个缺陷簇）与数值在同句；删掉条件就变成无条件下降，语义完全不同",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "条件与数值同句给出"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP016",
+      "assertion": "作者把时延下降归因于更小的 stem，并明确否定该块本身带来推理加速",
+      "claim_type": "limitation",
+      "source_candidate_id": "CAND0034",
+      "derived_from": [
+        "CAND0034"
+      ],
+      "subject": {
+        "text": "the depthwise separable block",
+        "id": "local:dwsep_block"
+      },
+      "predicate": "causes",
+      "predicate_surface": "we do not claim that the block itself speeds up inference",
+      "object": {
+        "text": "inference",
+        "id": "local:inference_speedup"
+      },
+      "qualifiers": {
+        "scope": "本文实验",
+        "population": null,
+        "conditions": null,
+        "comparator": "更小的 stem（原文给出的替代归因）",
+        "time": null,
+        "location": null,
+        "units": null,
+        "other": "块只贡献参数减少；polarity=negate 表示否定“块本身导致加速”这条因果"
+      },
+      "polarity": "negate",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p007",
+          "page": 1,
+          "quote": "Because the depthwise separable block lowers the parameter count, the latency reduction follows from the smaller stem, and we do not claim that the block itself speeds up inference.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "否定依赖前半句给出的替代归因（latency reduction follows from the smaller stem）；只引后半句看不出在否什么",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "原文以 we do not claim 明确否定该机制"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP019",
+      "assertion": "本文准确率结果支持「更小的 stem 对 64×64 输入已经足够」这一主张",
+      "claim_type": "finding",
+      "source_candidate_id": "CAND0037",
+      "derived_from": [
+        "CAND0037"
+      ],
+      "subject": {
+        "text": "Our accuracy figures",
+        "id": "local:accuracy_figures"
+      },
+      "predicate": "supports",
+      "predicate_surface": "support the claim that a smaller stem is sufficient",
+      "object": {
+        "text": "a smaller stem is sufficient for 64×64 wafer maps",
+        "id": "local:claim_smaller_stem_sufficient"
+      },
+      "qualifiers": {
+        "scope": "64×64 输入分辨率",
+        "population": "六类缺陷的 wafer map",
+        "conditions": null,
+        "comparator": null,
+        "time": null,
+        "location": null,
+        "units": null,
+        "other": "支持关系仅来自同一数据集，跨数据集检验属人工判断"
+      },
+      "polarity": "affirm",
+      "modality": "hedged",
+      "evidence": [
+        {
+          "anchor_id": "p008",
+          "page": 1,
+          "quote": "Our accuracy figures support the claim that a smaller stem is sufficient for 64×64 wafer maps.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "for 64×64 wafer maps 是该主张的分辨率限定，删掉会变成普适主张",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "medium",
+        "basis": "text_explicit",
+        "reason": "support 是论证关系而非数值比较，且未跨数据集检验"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP020",
+      "assertion": "该评测只覆盖单一数据集与单一 GPU，时延数字无法外推到其它硬件",
+      "claim_type": "limitation",
+      "source_candidate_id": "CAND0039",
+      "derived_from": [
+        "CAND0039"
+      ],
+      "subject": {
+        "text": "Our evaluation",
+        "id": "local:evaluation"
+      },
+      "predicate": "has_limitation",
+      "predicate_surface": "do not transfer to other hardware",
+      "object": {
+        "text": "the latency numbers",
+        "id": "local:latency_numbers"
+      },
+      "qualifiers": {
+        "scope": "本研究的评测范围",
+        "population": null,
+        "conditions": "时延结论的外推受硬件限制",
+        "comparator": null,
+        "time": null,
+        "location": "单一 GPU",
+        "units": null,
+        "other": "作者自陈局限；polarity=negate 对应 do not transfer"
+      },
+      "polarity": "negate",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p009",
+          "page": 1,
+          "quote": "Our evaluation covers a single dataset and one GPU model, so the latency numbers do not transfer to other hardware.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "so the latency numbers do not transfer 是该局限的后果；删掉只剩描述，看不出结论边界",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "局限与后果在同一句由 so 连接"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    }
+  ],
+  "conflicts": [],
+  "uncertainties": [
+    {
+      "kind": "missing_field",
+      "detail": "示例材料为合成单页文档，未给 DOI、arXiv 与出版链接；source.doi / source.arxiv / source.url 均为 null",
+      "claim_ids": [],
+      "anchor_ids": []
+    },
+    {
+      "kind": "other",
+      "detail": "示例材料每个章节为单一段落（解析器按空行分段），p003–p009 各含多句；20 条断言的 quote 是段内句级子串，source_candidate_id 取自 make_candidates 对同一材料的句级切分（CAND0001–CAND0042）",
+      "claim_ids": [],
+      "anchor_ids": [
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009"
+      ]
+    },
+    {
+      "kind": "ambiguous_scope",
+      "detail": "§8 结论段为普适表述，其实质内容已由 NP019 覆盖，因此未单独抽断言（见 coverage.excluded_sections）",
+      "claim_ids": [
+        "NP019"
+      ],
+      "anchor_ids": [
+        "p010"
+      ]
+    }
+  ],
+  "status": "partial",
+  "status_reason": "示例只截取 20 条中的 6 条（NP009/NP011/NP012/NP016/NP019/NP020）用于展示结果结构；完整 20 条见 examples/nanopubs.example.json。本文件是合成示例，不是任何正式案例的结果。",
+  "contract_mapping": {
+    "nanopublications": {
+      "satisfied": true,
+      "landed_as": "result.nanopublications[]（示例截取 6 条）"
+    },
+    "evidence": {
+      "satisfied": true,
+      "landed_as": "每条断言的 evidence[]；完整导出另见 evidence.csv"
+    },
+    "provenance": {
+      "satisfied": true,
+      "landed_as": "result.source + 每条 provenance；完整导出见 provenance.json"
+    },
+    "coverage": {
+      "satisfied": true,
+      "landed_as": "result.coverage"
+    },
+    "conflicts": {
+      "satisfied": true,
+      "landed_as": "result.conflicts（示例材料内部无冲突，故为空数组）"
+    },
+    "uncertainties": {
+      "satisfied": true,
+      "landed_as": "result.uncertainties"
+    },
+    "status": {
+      "satisfied": true,
+      "landed_as": "result.status = partial（示例截取）"
+    },
+    "status_reason": {
+      "satisfied": true,
+      "landed_as": "result.status_reason"
+    }
+  },
+  "verification": {
+    "status": "not_run_for_this_example",
+    "note": "本示例文件由文档作者从 examples/nanopubs.example.json 截取，**不是** assemble_result.py 的产物；真实运行时以 /app/output/verification.json 与 /app/output/verify_report.md 为准。示例的 20 条断言已用生成脚本核验：锚点存在于 parse_paper 结果、quote 是锚点段落的连续子串、subject/object/predicate_surface 可在锚点原文中寻得。",
+    "machine_checked_when_generating": [
+      "每个 anchor_id 存在于 parse_paper.py 的解析结果（p003–p009，均第 1 页）",
+      "每条 quote 是锚点段落的连续子串（逐字）",
+      "subject.text / object.text / predicate_surface 可在锚点原文中检索到",
+      "covers 仅使用 subject/predicate/object/qualifier 四个角色"
+    ],
+    "human_review_required": [
+      "中文断言与英文原文是否语义等价（强度/方向/范围）",
+      "quote 是否最小充分（本脚本只保证子串与覆盖声明）",
+      "NP002 的相关非因果表述是否被正确保留",
+      "NP016 / NP017 / NP020 的 polarity=negate 是否符合复核者的口径"
+    ]
+  },
+  "change_log": [
+    {
+      "step": "parse",
+      "artifacts": [
+        "paper.json",
+        "anchors.csv",
+        "digest.md",
+        "full.md"
+      ],
+      "note": "对 examples/sample_source.md 解析：8 节 / 10 段 / 0 图 0 表，页数 1"
+    },
+    {
+      "step": "candidates",
+      "artifacts": [
+        "candidates.md",
+        "candidates.jsonl"
+      ],
+      "note": "句级切分 42 条候选（CAND0001–CAND0042）；示例的 source_candidate_id 取自对应句"
+    },
+    {
+      "step": "assertions",
+      "artifacts": [
+        "examples/nanopubs.example.json"
+      ],
+      "note": "20 条断言 + 3 条 uncertainties"
+    },
+    {
+      "step": "example_result",
+      "artifacts": [
+        "examples/result.example.json"
+      ],
+      "note": "截取 6 条，标注为示例"
+    }
+  ],
+  "next_actions": [
+    "若要检查这 20 条样例能否通过机械核验：把 nanopubs.example.json 复制为 <work>/nanopubs.json 后运行 verify_nanopubs.py",
+    "为 NP002 补一条 causes+negate 断言，显式记录“相关不构成因果”",
+    "为 NP012 增加按缺陷簇数量分组的图/表证据（当前只有正文句子）"
+  ],
+  "handoff": {
+    "status": "example_partial",
+    "next_suggestion": "示例仅用于说明字段与结构；正式案例请从 /input/case.json 与真实材料重跑全链路。",
+    "human_review": [
+      "语义等价性",
+      "证据最小充分性",
+      "相关/因果边界",
+      "polarity 口径"
+    ],
+    "artifacts": [
+      "examples/nanopubs.example.json",
+      "examples/20_claims.md",
+      "examples/sample_source.md"
+    ]
+  }
+}

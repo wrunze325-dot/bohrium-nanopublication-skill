@@ -1,0 +1,1274 @@
+{
+  "schema": "nanopublication/input/v1",
+  "case_id": "example-synthetic-001",
+  "source": {
+    "source_id": "src:wafer-steelmesh-2025",
+    "title": "SteelMesh-Net: A Lightweight Convolutional Baseline for Wafer-Map Defect Classification",
+    "authors": [
+      "A. Example",
+      "B. Sample"
+    ],
+    "year": 2025,
+    "version": "synthetic-2025-11-27",
+    "version_type": "dataset_release",
+    "doi": null,
+    "arxiv": null,
+    "url": null,
+    "venue": "Synthetic Materials for Skill Self-Test",
+    "material_path": "examples/sample_source.md",
+    "sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147"
+  },
+  "coverage": {
+    "scope": "sections:1-7",
+    "included_sections": [
+      "1. Abstract",
+      "2. Background",
+      "3. Data",
+      "4. Method",
+      "5. Results",
+      "6. Discussion",
+      "7. Limitations"
+    ],
+    "excluded_sections": [
+      "Metadata (synthetic)",
+      "This document is synthetic (notice)",
+      "8. Conclusion"
+    ],
+    "reason": "元数据块与合成声明不含科研断言；结论段是普适表述，其实质内容已由 NP019 覆盖，故不重复抽取"
+  },
+  "nanopublications": [
+    {
+      "id": "NP001",
+      "assertion": "缺陷簇（defect cluster）指经制造方分箱后仍保持连通的失效 die 区域",
+      "claim_type": "definition",
+      "source_candidate_id": "CAND0015",
+      "derived_from": [
+        "CAND0015"
+      ],
+      "subject": {
+        "text": "A defect cluster",
+        "id": "local:defect_cluster"
+      },
+      "predicate": "defines",
+      "predicate_surface": "A defect cluster is a connected region of failing dies that survives the manufacturer's binning step",
+      "object": {
+        "text": "a connected region of failing dies that survives the manufacturer's binning step",
+        "id": "local:def_connected_failing_dies"
+      },
+      "qualifiers": {
+        "scope": "定义性陈述，全篇适用",
+        "population": null,
+        "conditions": null,
+        "comparator": null,
+        "time": null,
+        "location": null,
+        "units": null,
+        "other": "术语定义，不是实验结果"
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p004",
+          "page": 1,
+          "quote": "A defect cluster is a connected region of failing dies that survives the manufacturer's binning step.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object"
+          ],
+          "why_not_shorter": "该句是完整定义；再短会丢掉“经分箱仍连通”这一区分条件",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "原文以 is a … that survives 直接给出定义，无弱化词"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP002",
+      "assertion": "缺陷密度与良率损失在多条产线之间呈强相关；原文同句声明该相关只属统计关联",
+      "claim_type": "background",
+      "source_candidate_id": "CAND0016",
+      "derived_from": [
+        "CAND0016"
+      ],
+      "subject": {
+        "text": "Defect density",
+        "id": "local:defect_density"
+      },
+      "predicate": "correlates_with",
+      "predicate_surface": "are strongly correlated across production lines",
+      "object": {
+        "text": "yield loss",
+        "id": "local:yield_loss"
+      },
+      "qualifiers": {
+        "scope": "跨产线的观测相关",
+        "population": null,
+        "conditions": null,
+        "comparator": null,
+        "time": null,
+        "location": "多条产线",
+        "units": null,
+        "other": "原文同句：this correlation does not establish that density causes yield loss；本断言据此停在 correlates_with，不升级为 causes（V18）"
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p004",
+          "page": 1,
+          "quote": "Defect density and yield loss are strongly correlated across production lines",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "再短会丢掉 across production lines 这一范围限定；同句的因果否认写在 qualifiers.other",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "medium",
+        "basis": "text_explicit",
+        "reason": "原文只给 strongly correlated 的定性说法，未给相关系数与样本量"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP003",
+      "assertion": "该研究使用 WaferMap-6k：6,000 张 wafer map，采自两条产线（2021–2023），每张图带六类缺陷标注之一",
+      "claim_type": "method",
+      "source_candidate_id": "CAND0018",
+      "derived_from": [
+        "CAND0018"
+      ],
+      "subject": {
+        "text": "WaferMap-6k",
+        "id": "local:dataset_wafermap6k"
+      },
+      "predicate": "uses_material",
+      "predicate_surface": "contains 6,000 wafer maps collected from two fabrication lines",
+      "object": {
+        "text": "6,000 wafer maps",
+        "id": "local:value_6000_maps"
+      },
+      "qualifiers": {
+        "scope": "本文全部实验",
+        "population": "六类缺陷标注",
+        "conditions": null,
+        "comparator": null,
+        "time": "2021–2023",
+        "location": "两条产线",
+        "units": "wafer maps",
+        "other": "标注由工艺工程师分配"
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p005",
+          "page": 1,
+          "quote": "WaferMap-6k contains 6,000 wafer maps collected from two fabrication lines between 2021 and 2023, and every map carries one of six defect categories assigned by process engineers.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "该句同时给出规模、产线、时间窗与类别数；再短会丢掉其中任一限定",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "数据集名称、规模、产线与类别数在同一句明确写出"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP004",
+      "assertion": "训练/验证/测试划分规模为 4,200 / 900 / 900 张，采用分层抽样，随机种子固定为 13",
+      "claim_type": "method",
+      "source_candidate_id": "CAND0019",
+      "derived_from": [
+        "CAND0019"
+      ],
+      "subject": {
+        "text": "a stratified split",
+        "id": "local:split_config"
+      },
+      "predicate": "has_value",
+      "predicate_surface": "a stratified split of 4,200 training, 900 validation and 900 test maps",
+      "object": {
+        "text": "4,200 training, 900 validation and 900 test maps",
+        "id": "local:value_split_4200_900_900"
+      },
+      "qualifiers": {
+        "scope": "WaferMap-6k 的划分",
+        "population": null,
+        "conditions": "分层抽样 (stratified)",
+        "comparator": null,
+        "time": null,
+        "location": null,
+        "units": "wafer maps per split",
+        "other": "随机种子 13"
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p005",
+          "page": 1,
+          "quote": "We use a stratified split of 4,200 training, 900 validation and 900 test maps, and we fix the random seed at 13.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "种子 13 与 stratified 都在同一句里；再短会丢掉可复现性信息",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "三档规模与种子值在同句逐一给出"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP005",
+      "assertion": "作者以「两条产线共享同一缺陷语义」作为合并前提，且对该前提未做检验",
+      "claim_type": "assumption",
+      "source_candidate_id": "CAND0021",
+      "derived_from": [
+        "CAND0021"
+      ],
+      "subject": {
+        "text": "both fabrication lines",
+        "id": "local:two_lines"
+      },
+      "predicate": "has_property",
+      "predicate_surface": "We assume that both fabrication lines share the same defect semantics, and we did not test this assumption",
+      "object": {
+        "text": "the same defect semantics",
+        "id": "local:assumption_shared_semantics"
+      },
+      "qualifiers": {
+        "scope": "跨产线合并与全部结论",
+        "population": null,
+        "conditions": "该前提成立时，跨产线合并与后续结论才成立",
+        "comparator": null,
+        "time": null,
+        "location": "两条产线",
+        "units": null,
+        "other": "polarity=negate 指的是“未检验”这一否定，不是否定该前提本身；断言前半段与 quote 的 We assume 对应"
+      },
+      "polarity": "negate",
+      "modality": "hypothesis",
+      "evidence": [
+        {
+          "anchor_id": "p005",
+          "page": 1,
+          "quote": "We assume that both fabrication lines share the same defect semantics, and we did not test this assumption.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "后半句（未验证）是这条前提的诚实边界，删掉会把假设说成已确立事实",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "原文用 assume 明示，并在同句声明 did not test"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP006",
+      "assertion": "SteelMesh-Net 用 3×3 stem 加深度可分离块替换 ResNet-18 的 7×7 stem",
+      "claim_type": "method",
+      "source_candidate_id": "CAND0022",
+      "derived_from": [
+        "CAND0022"
+      ],
+      "subject": {
+        "text": "SteelMesh-Net",
+        "id": "local:steelmesh_net"
+      },
+      "predicate": "uses_method",
+      "predicate_surface": "replaces the 7×7 stem of ResNet-18 with a 3×3 stem followed by a depthwise separable block",
+      "object": {
+        "text": "a 3×3 stem followed by a depthwise separable block",
+        "id": "local:method_3x3_stem_dwsep"
+      },
+      "qualifiers": {
+        "scope": null,
+        "population": null,
+        "conditions": "stem 之后沿用 ResNet-18 结构",
+        "comparator": "ResNet-18 的 7×7 stem",
+        "time": null,
+        "location": null,
+        "units": null,
+        "other": "六层卷积网络"
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p006",
+          "page": 1,
+          "quote": "replaces the 7×7 stem of ResNet-18 with a 3×3 stem followed by a depthwise separable block",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "再短会丢掉被替换对象（ResNet-18 的 7×7 stem），而这正是该方法与基线的定义性差别",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "方法段以 replaces A with B 明确给出替换关系"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP007",
+      "assertion": "训练采用交叉熵损失、AdamW 优化器（学习率 3e-4）、40 个 epoch、批大小 64",
+      "claim_type": "method",
+      "source_candidate_id": "CAND0023",
+      "derived_from": [
+        "CAND0023"
+      ],
+      "subject": {
+        "text": "Training",
+        "id": "local:training_recipe"
+      },
+      "predicate": "uses_method",
+      "predicate_surface": "Training uses cross-entropy loss, the AdamW optimizer with a learning rate of 3e-4, and 40 epochs at a batch size of 64",
+      "object": {
+        "text": "cross-entropy loss, the AdamW optimizer with a learning rate of 3e-4, and 40 epochs at a batch size of 64",
+        "id": "local:method_training_recipe"
+      },
+      "qualifiers": {
+        "scope": "两个模型共用",
+        "population": null,
+        "conditions": "两个模型共享同一训练配方与输入分辨率",
+        "comparator": null,
+        "time": null,
+        "location": null,
+        "units": "learning rate / epochs / batch size",
+        "other": null
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p006",
+          "page": 1,
+          "quote": "Training uses cross-entropy loss, the AdamW optimizer with a learning rate of 3e-4, and 40 epochs at a batch size of 64.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "四个训练超参在同一句里；删任一项都无法复现该配方",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "配方逐项列出，无弱化词"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP008",
+      "assertion": "SteelMesh-Net 属于深度可分离卷积网络这一类别",
+      "claim_type": "definition",
+      "source_candidate_id": "CAND0025",
+      "derived_from": [
+        "CAND0025"
+      ],
+      "subject": {
+        "text": "SteelMesh-Net",
+        "id": "local:steelmesh_net"
+      },
+      "predicate": "instance_of",
+      "predicate_surface": "is an instance of a depthwise separable convolutional network",
+      "object": {
+        "text": "a depthwise separable convolutional network",
+        "id": "local:class_dwsep_cnn"
+      },
+      "qualifiers": {
+        "scope": null,
+        "population": null,
+        "conditions": null,
+        "comparator": null,
+        "time": null,
+        "location": null,
+        "units": null,
+        "other": "依据是 stem 之后每个卷积都被分解为 depthwise 与 pointwise 两步"
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p006",
+          "page": 1,
+          "quote": "SteelMesh-Net is an instance of a depthwise separable convolutional network",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object"
+          ],
+          "why_not_shorter": "再短只剩 SteelMesh-Net，丢掉类属关系；后置 because 从句为该归类提供依据，故写在 qualifiers.other",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "原文用 is an instance of 直接归类"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP009",
+      "assertion": "SteelMesh-Net 是参数量 120 万的轻量卷积网络",
+      "claim_type": "result",
+      "source_candidate_id": "CAND0011",
+      "derived_from": [
+        "CAND0011"
+      ],
+      "subject": {
+        "text": "SteelMesh-Net",
+        "id": "local:steelmesh_net"
+      },
+      "predicate": "has_property",
+      "predicate_surface": "a lightweight convolutional network with 1.2 million parameters",
+      "object": {
+        "text": "1.2 million parameters",
+        "id": "local:value_params_1_2m"
+      },
+      "qualifiers": {
+        "scope": null,
+        "population": null,
+        "conditions": null,
+        "comparator": "与 ResNet-18 对比（原文未给其参数量）",
+        "time": null,
+        "location": null,
+        "units": "million parameters",
+        "other": null
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p003",
+          "page": 1,
+          "quote": "a lightweight convolutional network with 1.2 million parameters",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "再短只剩 lightweight，会丢掉 1.2M 这个可核验的量",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "摘要在同一短语里给出定性说法与参数量"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP010",
+      "assertion": "本文全部指标只在留出测试集上报告",
+      "claim_type": "method",
+      "source_candidate_id": "CAND0027",
+      "derived_from": [
+        "CAND0027"
+      ],
+      "subject": {
+        "text": "every number",
+        "id": "local:reported_numbers"
+      },
+      "predicate": "evaluated_on",
+      "predicate_surface": "report every number on the held-out test split",
+      "object": {
+        "text": "the held-out test split",
+        "id": "local:test_split"
+      },
+      "qualifiers": {
+        "scope": "留出测试集",
+        "population": "900 张测试图",
+        "conditions": null,
+        "comparator": null,
+        "time": null,
+        "location": null,
+        "units": null,
+        "other": "原文同句的 never on the validation split 表明验证集不用于报告；为让 polarity 与证据一致，quote 只取肯定半句，否定半句记在这里"
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p007",
+          "page": 1,
+          "quote": "We report every number on the held-out test split",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "取到测试集为止即可确定评测口径；再往后包含 never 从句，会让 polarity 与主关系不一致",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "评测口径由一句明确声明固定"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP011",
+      "assertion": "在 900 张图的留出测试集上，SteelMesh-Net 的 top-1 准确率比 ResNet-18 高 1.3 个百分点",
+      "claim_type": "result",
+      "source_candidate_id": "CAND0028",
+      "derived_from": [
+        "CAND0028"
+      ],
+      "subject": {
+        "text": "SteelMesh-Net",
+        "id": "local:steelmesh_net"
+      },
+      "predicate": "outperforms",
+      "predicate_surface": "outperforms ResNet-18 by 1.3 accuracy points",
+      "object": {
+        "text": "ResNet-18",
+        "id": "local:resnet18"
+      },
+      "qualifiers": {
+        "scope": "留出测试集（held-out test split of 900 maps）",
+        "population": null,
+        "conditions": "同一训练配方与输入分辨率",
+        "comparator": "ResNet-18",
+        "time": null,
+        "location": null,
+        "units": "accuracy points (top-1)",
+        "other": null
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p007",
+          "page": 1,
+          "quote": "On the held-out test split of 900 maps, SteelMesh-Net outperforms ResNet-18 by 1.3 accuracy points.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "再短会丢掉 900 张图的评测集限定或 1.3 的差值，两者都是判断该断言真假所必需",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "正文同句给出评测集、对比模型与差值"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP012",
+      "assertion": "当图中缺陷簇多于 3 个时，上述准确率优势下降到 0.2 个百分点",
+      "claim_type": "result",
+      "source_candidate_id": "CAND0029",
+      "derived_from": [
+        "CAND0029"
+      ],
+      "subject": {
+        "text": "The improvement",
+        "id": "local:accuracy_gain"
+      },
+      "predicate": "decreases",
+      "predicate_surface": "falls to 0.2 accuracy points on maps that contain more than three defect clusters",
+      "object": {
+        "text": "0.2 accuracy points",
+        "id": "local:value_0_2_points"
+      },
+      "qualifiers": {
+        "scope": "留出测试集",
+        "population": "缺陷簇多于 3 个的 wafer map",
+        "conditions": "图中缺陷簇多于 3 个",
+        "comparator": "ResNet-18",
+        "time": null,
+        "location": null,
+        "units": "accuracy points",
+        "other": "该下降相对 NP011 的 1.3 个百分点而言"
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p007",
+          "page": 1,
+          "quote": "The improvement falls to 0.2 accuracy points on maps that contain more than three defect clusters.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "条件（多于 3 个缺陷簇）与数值在同句；删掉条件就变成无条件下降，语义完全不同",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "条件与数值同句给出"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP013",
+      "assertion": "留出测试集上的 macro-F1 从 0.914 提高到 0.932",
+      "claim_type": "result",
+      "source_candidate_id": "CAND0030",
+      "derived_from": [
+        "CAND0030"
+      ],
+      "subject": {
+        "text": "Macro-F1",
+        "id": "local:metric_macro_f1"
+      },
+      "predicate": "increases",
+      "predicate_surface": "increases from 0.914 to 0.932",
+      "object": {
+        "text": "0.932",
+        "id": "local:value_macro_f1_0_932"
+      },
+      "qualifiers": {
+        "scope": "留出测试集",
+        "population": null,
+        "conditions": null,
+        "comparator": "ResNet-18（0.914）",
+        "time": null,
+        "location": null,
+        "units": "macro-F1",
+        "other": "起点值 0.914 属于基线，写在 comparator 里"
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p007",
+          "page": 1,
+          "quote": "Macro-F1 increases from 0.914 to 0.932.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "起止值都在句内；只留 0.932 就看不出变化方向与幅度",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "起止值同句给出"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP014",
+      "assertion": "单片推理时延从 11.7 ms 降到 6.4 ms（同一片 T4 GPU）",
+      "claim_type": "result",
+      "source_candidate_id": "CAND0031",
+      "derived_from": [
+        "CAND0031"
+      ],
+      "subject": {
+        "text": "Inference latency",
+        "id": "local:latency_per_wafer"
+      },
+      "predicate": "decreases",
+      "predicate_surface": "decreases from 11.7 ms to 6.4 ms per wafer",
+      "object": {
+        "text": "6.4 ms per wafer",
+        "id": "local:value_latency_6_4ms"
+      },
+      "qualifiers": {
+        "scope": "同一 T4 GPU 上的测量",
+        "population": null,
+        "conditions": null,
+        "comparator": "ResNet-18（11.7 ms/wafer）",
+        "time": null,
+        "location": "同一 T4 GPU",
+        "units": "ms per wafer",
+        "other": null
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p007",
+          "page": 1,
+          "quote": "Inference latency decreases from 11.7 ms to 6.4 ms per wafer on the same T4 GPU.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "same T4 GPU 是硬件限定；删掉会让时延看起来可跨硬件比较",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "硬件、单位与起止值同句给出"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP015",
+      "assertion": "在最稀有缺陷类上，SteelMesh-Net 的 recall 低于基线（0.71 对 0.78）",
+      "claim_type": "finding",
+      "source_candidate_id": "CAND0032",
+      "derived_from": [
+        "CAND0032"
+      ],
+      "subject": {
+        "text": "SteelMesh-Net",
+        "id": "local:steelmesh_net"
+      },
+      "predicate": "underperforms",
+      "predicate_surface": "underperforms the baseline on the rarest defect class, with recall of 0.71 against 0.78",
+      "object": {
+        "text": "the baseline",
+        "id": "local:resnet18"
+      },
+      "qualifiers": {
+        "scope": "留出测试集",
+        "population": "最稀有缺陷类",
+        "conditions": null,
+        "comparator": "ResNet-18（the baseline）",
+        "time": null,
+        "location": null,
+        "units": "recall",
+        "other": "保留原文自陈的劣势，不做选择性摘录"
+      },
+      "polarity": "affirm",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p007",
+          "page": 1,
+          "quote": "SteelMesh-Net underperforms the baseline on the rarest defect class, with recall of 0.71 against 0.78.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "类别限定与两个 recall 值同在一句；删任一项都无法判断劣势落在哪一类",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "劣势与两个数值同句给出"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP016",
+      "assertion": "作者把时延下降归因于更小的 stem，并明确否定该块本身带来推理加速",
+      "claim_type": "limitation",
+      "source_candidate_id": "CAND0034",
+      "derived_from": [
+        "CAND0034"
+      ],
+      "subject": {
+        "text": "the depthwise separable block",
+        "id": "local:dwsep_block"
+      },
+      "predicate": "causes",
+      "predicate_surface": "we do not claim that the block itself speeds up inference",
+      "object": {
+        "text": "inference",
+        "id": "local:inference_speedup"
+      },
+      "qualifiers": {
+        "scope": "本文实验",
+        "population": null,
+        "conditions": null,
+        "comparator": "更小的 stem（原文给出的替代归因）",
+        "time": null,
+        "location": null,
+        "units": null,
+        "other": "块只贡献参数减少；polarity=negate 表示否定“块本身导致加速”这条因果"
+      },
+      "polarity": "negate",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p007",
+          "page": 1,
+          "quote": "Because the depthwise separable block lowers the parameter count, the latency reduction follows from the smaller stem, and we do not claim that the block itself speeds up inference.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "否定依赖前半句给出的替代归因（latency reduction follows from the smaller stem）；只引后半句看不出在否什么",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "原文以 we do not claim 明确否定该机制"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP017",
+      "assertion": "更轻的模型在验证集上未出现准确率下降，该结果与作者预期相反",
+      "claim_type": "finding",
+      "source_candidate_id": "CAND0035",
+      "derived_from": [
+        "CAND0035"
+      ],
+      "subject": {
+        "text": "the lighter model",
+        "id": "local:model_lighter"
+      },
+      "predicate": "contradicts",
+      "predicate_surface": "did not lose accuracy",
+      "object": {
+        "text": "accuracy",
+        "id": "local:metric_accuracy"
+      },
+      "qualifiers": {
+        "scope": "验证集（validation split）",
+        "population": null,
+        "conditions": null,
+        "comparator": null,
+        "time": null,
+        "location": null,
+        "units": null,
+        "other": "polarity=negate 对应 did not lose；被否定的是“掉准确率”这一预期内的关系"
+      },
+      "polarity": "negate",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p008",
+          "page": 1,
+          "quote": "Contrary to our expectation, the lighter model did not lose accuracy on the validation split.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "on the validation split 是评测集限定，且 did not lose 的否定结构必须整句保留",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "反预期结果与评测集同句给出"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP018",
+      "assertion": "参数量与推理时延同部署成本相关，但该测量只来自单一 GPU 型号",
+      "claim_type": "finding",
+      "source_candidate_id": "CAND0036",
+      "derived_from": [
+        "CAND0036"
+      ],
+      "subject": {
+        "text": "Parameter count and inference latency",
+        "id": "local:params_latency"
+      },
+      "predicate": "associated_with",
+      "predicate_surface": "are associated with deployment cost",
+      "object": {
+        "text": "deployment cost",
+        "id": "local:deployment_cost"
+      },
+      "qualifiers": {
+        "scope": "单一 GPU 型号上的测量",
+        "population": null,
+        "conditions": "测量限于单一 GPU 型号",
+        "comparator": null,
+        "time": null,
+        "location": "单一 GPU",
+        "units": null,
+        "other": "原文用 although 给外部效度限定；未建立因果，故不用 causes"
+      },
+      "polarity": "affirm",
+      "modality": "hedged",
+      "evidence": [
+        {
+          "anchor_id": "p008",
+          "page": 1,
+          "quote": "Parameter count and inference latency are associated with deployment cost, although our measurements come from a single GPU model.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "although 从句是该关联的外部效度限定；删掉会把单卡测量说成通用结论",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "medium",
+        "basis": "text_explicit",
+        "reason": "关联为定性陈述，原文自带单卡限定，故不给 high"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP019",
+      "assertion": "本文准确率结果支持「更小的 stem 对 64×64 输入已经足够」这一主张",
+      "claim_type": "finding",
+      "source_candidate_id": "CAND0037",
+      "derived_from": [
+        "CAND0037"
+      ],
+      "subject": {
+        "text": "Our accuracy figures",
+        "id": "local:accuracy_figures"
+      },
+      "predicate": "supports",
+      "predicate_surface": "support the claim that a smaller stem is sufficient",
+      "object": {
+        "text": "a smaller stem is sufficient for 64×64 wafer maps",
+        "id": "local:claim_smaller_stem_sufficient"
+      },
+      "qualifiers": {
+        "scope": "64×64 输入分辨率",
+        "population": "六类缺陷的 wafer map",
+        "conditions": null,
+        "comparator": null,
+        "time": null,
+        "location": null,
+        "units": null,
+        "other": "支持关系仅来自同一数据集，跨数据集检验属人工判断"
+      },
+      "polarity": "affirm",
+      "modality": "hedged",
+      "evidence": [
+        {
+          "anchor_id": "p008",
+          "page": 1,
+          "quote": "Our accuracy figures support the claim that a smaller stem is sufficient for 64×64 wafer maps.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "for 64×64 wafer maps 是该主张的分辨率限定，删掉会变成普适主张",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "medium",
+        "basis": "text_explicit",
+        "reason": "support 是论证关系而非数值比较，且未跨数据集检验"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    },
+    {
+      "id": "NP020",
+      "assertion": "该评测只覆盖单一数据集与单一 GPU，时延数字无法外推到其它硬件",
+      "claim_type": "limitation",
+      "source_candidate_id": "CAND0039",
+      "derived_from": [
+        "CAND0039"
+      ],
+      "subject": {
+        "text": "Our evaluation",
+        "id": "local:evaluation"
+      },
+      "predicate": "has_limitation",
+      "predicate_surface": "do not transfer to other hardware",
+      "object": {
+        "text": "the latency numbers",
+        "id": "local:latency_numbers"
+      },
+      "qualifiers": {
+        "scope": "本研究的评测范围",
+        "population": null,
+        "conditions": "时延结论的外推受硬件限制",
+        "comparator": null,
+        "time": null,
+        "location": "单一 GPU",
+        "units": null,
+        "other": "作者自陈局限；polarity=negate 对应 do not transfer"
+      },
+      "polarity": "negate",
+      "modality": "asserted",
+      "evidence": [
+        {
+          "anchor_id": "p009",
+          "page": 1,
+          "quote": "Our evaluation covers a single dataset and one GPU model, so the latency numbers do not transfer to other hardware.",
+          "support": "direct",
+          "covers": [
+            "subject",
+            "predicate",
+            "object",
+            "qualifier"
+          ],
+          "why_not_shorter": "so the latency numbers do not transfer 是该局限的后果；删掉只剩描述，看不出结论边界",
+          "fig_table_ref": null
+        }
+      ],
+      "provenance": {
+        "source_id": "src:wafer-steelmesh-2025",
+        "material_sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "high",
+        "basis": "text_explicit",
+        "reason": "局限与后果在同一句由 so 连接"
+      },
+      "status": "asserted",
+      "conflict_group": null,
+      "dup_of": null
+    }
+  ],
+  "conflicts": [],
+  "uncertainties": [
+    {
+      "kind": "missing_field",
+      "detail": "示例材料为合成单页文档，未给 DOI、arXiv 与出版链接；source.doi / source.arxiv / source.url 均为 null",
+      "claim_ids": [],
+      "anchor_ids": []
+    },
+    {
+      "kind": "other",
+      "detail": "示例材料每个章节为单一段落（解析器按空行分段），p003–p009 各含多句；20 条断言的 quote 是段内句级子串，source_candidate_id 取自 make_candidates 对同一材料的句级切分（CAND0001–CAND0042）",
+      "claim_ids": [],
+      "anchor_ids": [
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009"
+      ]
+    },
+    {
+      "kind": "ambiguous_scope",
+      "detail": "§8 结论段为普适表述，其实质内容已由 NP019 覆盖，因此未单独抽断言（见 coverage.excluded_sections）",
+      "claim_ids": [
+        "NP019"
+      ],
+      "anchor_ids": [
+        "p010"
+      ]
+    }
+  ],
+  "status": "success",
+  "status_reason": ""
+}

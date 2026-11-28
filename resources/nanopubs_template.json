@@ -1,0 +1,97 @@
+{
+  "schema": "nanopublication/input/v1",
+  "case_id": "<copy case.json.case_id verbatim>",
+  "source": {
+    "source_id": "<src:short-id>",
+    "title": "<title copied from the material>",
+    "authors": ["<author 1>", "<author 2>"],
+    "year": "<integer year or null>",
+    "version": "<version string, e.g. v1 / 2024-03-11 preprint>",
+    "version_type": "<preprint|published|accepted_manuscript|dataset_release|unknown>",
+    "doi": "<doi or null>",
+    "arxiv": "<arxiv id or null>",
+    "url": "<landing page or null>",
+    "venue": "<venue or null>",
+    "material_path": "<the file actually read, e.g. /input/paper.pdf>",
+    "sha256": "<sha256 of that file, lowercase hex>"
+  },
+  "coverage": {
+    "scope": "<full_text | sections:3-5 | abstract_only | figures_and_tables | custom>",
+    "included_sections": ["<section title exactly as printed>"],
+    "excluded_sections": ["<section title exactly as printed>"],
+    "reason": "<why those sections were excluded>"
+  },
+  "nanopublications": [
+    {
+      "id": "NP001",
+      "assertion": "<one relation, one sentence, independently checkable, Chinese by default>",
+      "claim_type": "<finding|method|result|definition|background|limitation|assumption>",
+      "source_candidate_id": "<CAND0001 from candidates.jsonl>",
+      "derived_from": ["<CAND0001>"],
+      "subject": {
+        "text": "<subject as written in the paper>",
+        "id": "local:<entity_id>"
+      },
+      "predicate": "<one of the 18 controlled predicates>",
+      "predicate_surface": "<the wording the paper used for this relation>",
+      "object": {
+        "text": "<object, keep numbers with units>",
+        "id": "local:<entity_or_value_id>"
+      },
+      "qualifiers": {
+        "scope": "<evaluation scope, e.g. held-out test split>",
+        "population": "<sample/class range or null>",
+        "conditions": "<conditions under which the claim holds or null>",
+        "comparator": "<comparison baseline or null>",
+        "time": "<period or null>",
+        "location": "<site/line/institution or null>",
+        "units": "<unit and statistical basis or null>",
+        "other": "<anything else that limits the claim, or null>"
+      },
+      "polarity": "<affirm|negate|unknown>",
+      "modality": "<asserted|hedged|hypothesis>",
+      "evidence": [
+        {
+          "anchor_id": "<anchor id from anchors.csv, e.g. p005>",
+          "page": "<page number as integer, must match anchors.csv>",
+          "quote": "<contiguous verbatim span copied from that anchor>",
+          "support": "<direct|indirect|contradicts>",
+          "covers": ["<subject>", "<predicate>", "<object>", "<qualifier>"],
+          "why_not_shorter": "<what a shorter quote would lose>",
+          "fig_table_ref": "<Table 2 / Figure 3 / null>"
+        }
+      ],
+      "provenance": {
+        "source_id": "<same as source.source_id>",
+        "material_sha256": "<same as source.sha256>",
+        "extraction": "agent_assertion_extraction"
+      },
+      "confidence": {
+        "level": "<high|medium|low>",
+        "basis": "<text_explicit|figure_caption|table_caption|cross_section_inference>",
+        "reason": "<one sentence tying the level to the evidence>"
+      },
+      "status": "<asserted|uncertain|conflicted>",
+      "conflict_group": null,
+      "dup_of": null
+    }
+  ],
+  "conflicts": [
+    {
+      "conflict_group": "<cg1>",
+      "claim_ids": ["<NP id>", "<NP id>"],
+      "reason": "<what disagrees with what, and where each side is anchored>",
+      "status": "<unresolved|resolved|accepted>"
+    }
+  ],
+  "uncertainties": [
+    {
+      "kind": "<missing_field|unreadable_material|ambiguous_scope|ocr_uncertain|cross_language|offline_doi|other>",
+      "detail": "<the concrete, checkable fact that makes this uncertain>",
+      "claim_ids": ["<NP id>"],
+      "anchor_ids": ["<anchor id>"]
+    }
+  ],
+  "status": "<success|partial|failed>",
+  "status_reason": "<empty only when status=success>"
+}

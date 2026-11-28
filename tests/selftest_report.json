@@ -1,0 +1,423 @@
+{
+ "schema": "nanopublication/selftest/v1",
+ "generated_at": "2026-11-28T09:21:50+08:00",
+ "case_id": "SELFTEST-001",
+ "python": "3.11.9",
+ "script_dir": "E:\\比赛专用\\nanopublication\\submission\\scripts",
+ "seconds": 1.58,
+ "counts": {
+  "total": 56,
+  "passed": 56,
+  "failed": 0,
+  "defect_tests": 33,
+  "positive_tests": 23
+ },
+ "pipeline": {
+  "parse_rc": 0,
+  "candidates_rc": 0,
+  "verify_status": "pass",
+  "export_status": "success",
+  "assemble_rc": 0,
+  "trig_ok": true
+ },
+ "results": [
+  {
+   "id": "P01",
+   "name": "解析产物齐备且元数据来自原文",
+   "kind": "positive",
+   "ok": true,
+   "detail": "rc=0 title='Sparse Attention for Long-Context Retrieval: A Synthetic Study' doi='10.1234/synthetic.2024.001' arxiv='2401.01234' v='3'"
+  },
+  {
+   "id": "P02",
+   "name": "候选句覆盖每个段落且不丢字",
+   "kind": "positive",
+   "ok": true,
+   "detail": "rc=0 cands=23 lost=[]"
+  },
+  {
+   "id": "P03",
+   "name": "正向样例通过核验（不被自己的规则误杀）",
+   "kind": "positive",
+   "ok": true,
+   "detail": "status=pass blocking=[] major=[]"
+  },
+  {
+   "id": "P04",
+   "name": "导出件齐备、JSONL 稳定、TriG 四图十条通过",
+   "kind": "positive",
+   "ok": true,
+   "detail": "export=success trig_ok=True missing=[] rows=7"
+  },
+  {
+   "id": "P05",
+   "name": "result.json 顶层契约字段齐备且状态为 success",
+   "kind": "positive",
+   "ok": true,
+   "detail": "rc=0 status=success missing=[]"
+  },
+  {
+   "id": "P06",
+   "name": "合同字段保留原名：已映射 + 未映射显式说明",
+   "kind": "positive",
+   "ok": true,
+   "detail": "title='Sparse Attention for Long-Context Retrieval: A Synthetic Study' unmapped=True"
+  },
+  {
+   "id": "P07",
+   "name": "重复导出一致（稳定 id / 稳定排序）",
+   "kind": "positive",
+   "ok": true,
+   "detail": "files_identical=[True, True, True, True, True, True]"
+  },
+  {
+   "id": "P08",
+   "name": "TriG literal 正确转义并可回读",
+   "kind": "positive",
+   "ok": true,
+   "detail": "label_in=True assert_in=True"
+  },
+  {
+   "id": "P09",
+   "name": "对象 schema 合同：原字段名与 _unmapped 都保留",
+   "kind": "positive",
+   "ok": true,
+   "detail": "rc=0 keys=['nanopublications', 'verification', 'mystery_field']"
+  },
+  {
+   "id": "P10",
+   "name": "list 元素为 dict 的合同：按 name/field/id 取名",
+   "kind": "positive",
+   "ok": true,
+   "detail": "rc=0 keys=['nanopublications', 'evidence', 'status'] bad_keys=[]"
+  },
+  {
+   "id": "P11",
+   "name": "无有效名/重复名：显式记录且不造字段",
+   "kind": "positive",
+   "ok": true,
+   "detail": "rc=0 invalid=[{'index': 0, 'entry': {'type': 'array'}, 'why': '条目没有可识别的字段名（name/field/id/key/property）'}, {'index': 2, 'entry': {'name': 'verification'}, 'why': '字段名重复: verification'}] bad_keys=[]"
+  },
+  {
+   "id": "P12",
+   "name": "扫描件无文字层：解析失败原因优先传播且不伪造断言",
+   "kind": "positive",
+   "ok": true,
+   "detail": "rc=2 status=failed handoff=blocked reason='paper.json 解析失败（failed）：no_text_layer: no readable text；nanopubs.json 未生成：没有 Agent 抽取结果，未编造断言。'"
+  },
+  {
+   "id": "P13",
+   "name": "overall 只平均 inputs 列出的比率（干净样例 = 1.0）",
+   "kind": "positive",
+   "ok": true,
+   "detail": "value=1.0 inputs=['V05.resolution_rate', 'V07.fidelity_rate', 'V10.support_rate', 'V11.presence_rate', 'V12.vocab_rate', 'V20.compliance_rate'] V05={'anchor_refs': 7, 'anchors_total': 12, 'unresolved': 0, 'resolution_rate': 1.0, 'candidate_issues': 0}"
+  },
+  {
+   "id": "P14",
+   "name": "数字：15.3/19.6 billion 共享量级、分数与日期不乱乘",
+   "kind": "positive",
+   "ok": true,
+   "detail": "paper_vals=[16.0, 19.0, 152.0, 11300000000.0, 15300000000.0, 19600000000.0] mil=[500000.0, 700000.0] pct=[5.0, 7.0] frac=[1.0, 2.0, 2024.0] dates=[1.0, 2.0, 2024.0]"
+  },
+  {
+   "id": "P15",
+   "name": "V21 版本号按数字比：v7 / 7 / arXiv:…v7 都等于原文 v7",
+   "kind": "positive",
+   "ok": true,
+   "detail": "vN='v7':True; bare='7':True; arxiv-id='arXiv:1706.03762v7':True"
+  },
+  {
+   "id": "D28",
+   "name": "版本号不一致（v6 vs 原文 v7）→ V21 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "status=partial detail=1 处 DOI/arXiv/版本问题"
+  },
+  {
+   "id": "P16",
+   "name": "证据可选键缺省：fig_table_ref/why_not_shorter 缺失不 blocking",
+   "kind": "positive",
+   "ok": true,
+   "detail": "status=pass V01=True V08=True"
+  },
+  {
+   "id": "D29",
+   "name": "多句引文缺 why_not_shorter → V08 抓到（可选键不等于免检）",
+   "kind": "defect",
+   "ok": true,
+   "detail": "V08=False metric={'too_short': 0, 'long_without_reason': 0, 'multi_sentence_without_reason': 1}"
+  },
+  {
+   "id": "P17",
+   "name": "result 顶层 takeover = handoff.takeover，合同按名映射",
+   "kind": "positive",
+   "ok": true,
+   "detail": "rc=0 keys=['nanopublications', 'handoff', 'takeover'] takeover_keys=['files', 'reason', 'what_to_do', 'where']"
+  },
+  {
+   "id": "P18",
+   "name": "完全不可读：给检查/换材料动作，不建议按章节写笔记",
+   "kind": "positive",
+   "ok": true,
+   "detail": "dead=['本次没有任何可读文字：先确认文件是否加密/损坏，或提供带文字层的 PDF/文字版；在此之前不要写笔记内容'] live=[\"未识别到核心章节 ['intro', 'method', 'result', 'conclusion']：按实际解析出的章节写笔记，并在 uncertainty 中说明\"] enc=['PDF 被加密：请提供无密码文件；不要猜测正文']"
+  },
+  {
+   "id": "P19",
+   "name": "作者识别：逐人块/逗号块、*†/连字符/撇号/Unicode，排除机构与邮箱",
+   "kind": "positive",
+   "ok": true,
+   "detail": "authors=['Jiayi Zhang', 'Yifan Hu', 'Kai Chen', 'Jörg Müller', \"Anne-Marie O'Neill\"]"
+  },
+  {
+   "id": "P20",
+   "name": "PDF 原始文本兜底：arXiv/DOI/URL 来源标记为 pdf-fulltext-first-2-pages",
+   "kind": "positive",
+   "ok": true,
+   "detail": "meta_arxiv=1706.03762 v=7 src=pdf-fulltext-first-2-pages pdf=built pdf_text_hit=True"
+  },
+  {
+   "id": "P21",
+   "name": "venue：不把 in this paper/in accuracy 当会议名，明确 Proceedings 才认",
+   "kind": "positive",
+   "ok": true,
+   "detail": "noise_venue=None real_venue='Proceedings of the 31st Conference on Synthetic Learning'"
+  },
+  {
+   "id": "P22",
+   "name": "作者标记：U+2217 ∗/†/‡/§/¶/上标数字不挡真名；机构/邮箱仍不认",
+   "kind": "positive",
+   "ok": true,
+   "detail": "accepted_bad=[] grid=['Wei Zhang', 'Mei Lin', 'Hao Chen']"
+  },
+  {
+   "id": "P23",
+   "name": "材料不可读 + 无 nanopubs：第一条动作查加密/损坏/文字层，不给撰写建议",
+   "kind": "positive",
+   "ok": true,
+   "detail": "rc=2 first='先确认 PDF 是否加密/损坏或无文字层：提供带文字层 PDF 或文本版（扫描件走 --ocr on）后重跑 parse_paper.py' acts=['先确认 PDF 是否加密/损坏或无文字层：提供带文字层 PDF 或文本版（扫描件走 --ocr on）后重跑 parse_paper.py'] reason='paper.json 解析失败（failed）：encrypted_or_corrupted: cannot read text；nanopubs.json 未生成：没有 Agent 抽取结果，未编造断言。'"
+  },
+  {
+   "id": "D01",
+   "name": "不存在锚点 → V05 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 个锚点不存在; 1 处 candidate 引用不成立 [verify_status=fail]"
+  },
+  {
+   "id": "D02",
+   "name": "页码错 → V06 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 处页码与锚点不一致 [verify_status=fail]"
+  },
+  {
+   "id": "D03",
+   "name": "quote 被改写 → V07 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 条 quote 在指定锚点内找不到（疑似改写/编造） [verify_status=fail]"
+  },
+  {
+   "id": "D04",
+   "name": "非连续拼接（跳过中间句） → V07 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 条 quote 在指定锚点内找不到（疑似改写/编造） [verify_status=fail]"
+  },
+  {
+   "id": "D05",
+   "name": "数字编造 → V10 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 个数字找不到出处（疑似编造/换算错误） [verify_status=partial]"
+  },
+  {
+   "id": "D06",
+   "name": "subject 字面缺失 → V11 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 个英文字面在引文/锚点中找不到 [verify_status=partial]"
+  },
+  {
+   "id": "D07",
+   "name": "predicate 不在受控表 → V12 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 条 predicate 不在受控词表 [verify_status=fail]"
+  },
+  {
+   "id": "D08",
+   "name": "并列多关系 → V13 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 条断言并列多种关系 [verify_status=partial]"
+  },
+  {
+   "id": "D27",
+   "name": "并列多指标 → V13 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 条断言并列多个指标 [verify_status=partial]"
+  },
+  {
+   "id": "D09",
+   "name": "否定丢失 → V14 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 条极性判断与原文不符（否定丢失/误加） [verify_status=partial]"
+  },
+  {
+   "id": "D10",
+   "name": "情态升级 → V15 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 条情态被升级 [verify_status=partial]"
+  },
+  {
+   "id": "D11",
+   "name": "条件丢失 → V16 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 条条件限定丢失 [verify_status=partial]"
+  },
+  {
+   "id": "D12",
+   "name": "比较项丢失 → V17 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 条比较项丢失 [verify_status=partial]"
+  },
+  {
+   "id": "D13",
+   "name": "相关冒充因果 → V18 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 条把相关写成因果 [verify_status=fail]"
+  },
+  {
+   "id": "D14",
+   "name": "重复 id → V04 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "重复 id: ['NP001'] [verify_status=fail]"
+  },
+  {
+   "id": "D15",
+   "name": "重复三元组未标 dup_of → V19 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 处精确重复未标 dup_of [verify_status=fail]"
+  },
+  {
+   "id": "D16",
+   "name": "低置信无理由 → V20 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 处置信度依据不合法 [verify_status=partial]"
+  },
+  {
+   "id": "D17",
+   "name": "high 置信用图表题注依据 → V20 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "2 处置信度依据不合法 [verify_status=partial]"
+  },
+  {
+   "id": "D18",
+   "name": "DOI 非法 → V21 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 处 DOI/arXiv/版本问题 [verify_status=partial]"
+  },
+  {
+   "id": "D19",
+   "name": "arXiv 版本丢失 → V21 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 处 DOI/arXiv/版本问题 [verify_status=partial]"
+  },
+  {
+   "id": "D20",
+   "name": "case_id 错 → V02 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "case_id 不一致：nanopubs='WRONG-CASE' paper='SELFTEST-001' [verify_status=fail]"
+  },
+  {
+   "id": "D21",
+   "name": "success 但空断言 → V23 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "status=success 但 nanopublications 为空 [verify_status=fail]"
+  },
+  {
+   "id": "D22",
+   "name": "quote 过短 → V08 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "1 条 quote <12 字符（核验强度不足） [verify_status=partial]"
+  },
+  {
+   "id": "D26",
+   "name": "方向疑似反向 → 只进 human_review（不硬判）",
+   "kind": "defect",
+   "ok": true,
+   "detail": "status=pass v12_ok=True metric={'predicates': 7, 'bad': 0, 'direction_suspects': 1, 'vocab_rate': 1.0}"
+  },
+  {
+   "id": "F01",
+   "name": "缺 nanopubs.json：核验失败并说明原因",
+   "kind": "defect",
+   "ok": true,
+   "detail": "status=fail detail=nanopubs.json 缺失或不是 JSON 对象: E:\\比赛专用\\nanopublication\\work\\release_selftest\\_selftest\\_defects\\missing_nanopubs\\nanopubs.json"
+  },
+  {
+   "id": "F02",
+   "name": "缺 nanopubs 时 assemble 诚实失败 + handoff blocked",
+   "kind": "defect",
+   "ok": true,
+   "detail": "rc=2 status=failed handoff=blocked"
+  },
+  {
+   "id": "F04",
+   "name": "缺 verification.json：导出仍可排错但不得 success",
+   "kind": "defect",
+   "ok": true,
+   "detail": "export=failed rc=2 status=failed reason=verification.json 缺失：未核验的结果不能算成功。"
+  },
+  {
+   "id": "F03",
+   "name": "无材料：parse / candidates 诚实失败（不编正文）",
+   "kind": "defect",
+   "ok": true,
+   "detail": "parse_rc=2 cand_rc=2 paper_status=failed"
+  },
+  {
+   "id": "D23",
+   "name": "TriG 缺 hasAssertion → T03 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "ok=False T03=False"
+  },
+  {
+   "id": "D24",
+   "name": "TriG 重复 rdf:type → T02 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "ok=False T02=False"
+  },
+  {
+   "id": "D25",
+   "name": "nanopublications.jsonl 损坏 → V24 抓到",
+   "kind": "defect",
+   "ok": true,
+   "detail": "nanopublications.jsonl 有 1 行无法解析; nanopublications.jsonl 的 id 与 nanopubs.json 不一致: ['NP001'] vs ['NP001', 'NP002', 'NP003', 'NP004', 'NP005']"
+  }
+ ],
+ "notes": [
+  "合成论文仅用于自测，不是正式案例结果。",
+  "正向样例必须 pass；每个缺陷用例只断言目标检查项失败。",
+  "confidence overall 是机械比率，不是真值概率。",
+  "TriG 是本地草稿：未注册 identifier、未计算 trusty URI。"
+ ]
+}

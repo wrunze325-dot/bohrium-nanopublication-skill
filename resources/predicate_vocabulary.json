@@ -1,0 +1,211 @@
+{
+  "schema": "nanopublication/predicate-vocabulary/v1",
+  "version": "1.0.0",
+  "status": "documentation_mirror",
+  "source_of_truth": "scripts/nanopub_lib.py 中的 VOCAB 常量。脚本自包含，不读本文件；本文件是同一份受控词表的文档镜像，供人读、评审与人工复核。两边出现分歧时以脚本为准，并应提 issue 修正文档。",
+  "why_closed_vocabulary": "开放动词表会让同一个关系出现十几种写法（improve / enhance / boost / increase），下游无法按关系聚合，也无法机械判断'相关被写成了因果'。18 个 predicate 是有意压小的闭集：宁可让语义粗一点，也不让同一关系有多种拼法。",
+  "direction_rule": "所有 predicate 的方向都是 subject → object，读作「subject <predicate> object」。反方向必须换 predicate 或交换主客体，不允许用同一个 predicate 反向叙述。例：不能用 outperforms 表达'基线不如本方法'，应写 baseline underperforms SteelMesh-Net，或本方法 outperforms 基线。",
+  "usage_rules": [
+    "一条断言只能用一个 predicate，表达一个关系。并列关系（用了 A 和 B）拆成两条断言。",
+    "predicate 表达'关系类型'，predicate_surface 记录'原文用的说法'（如 reduces / falls / 降低），两者都要有，便于回溯原文措辞。",
+    "correlates_with / associated_with 不得改写成 causes / increases / decreases；只有原文明确给出因果主张（含实验设计的因果识别）时才能用因果谓词。",
+    "否定与情态不是 predicate，写在 polarity（affirm|negate|unknown）与 modality（asserted|hedged|hypothesis）里。causes + polarity=negate 表示'原文明确否认该因果'。",
+    "条件、样本、比较对象、时间、单位不进 predicate，进 qualifiers。",
+    "拿不准关系类型时，先看 qualifiers 里是否其实缺了比较对象或条件——多数'谓词选不对'其实是断言没拆干净。"
+  ],
+  "polarity_values": {
+    "affirm": "原文肯定该关系成立",
+    "negate": "原文明确否定该关系（not / no / did not / 未 / 不）；不得用'未提及'充当 negate",
+    "unknown": "原文对该关系的成立与否没有表态（既没肯定也没否定）"
+  },
+  "modality_values": {
+    "asserted": "原文作为已确立结论陈述（无 may/might/could/suggest/可能/提示 等弱化词）",
+    "hedged": "原文用弱化词限定强度（may / might / suggests / appears / 可能 / 提示）；不许升级为 asserted",
+    "hypothesis": "原文明确把它作为待检验假设或推测（we hypothesize / 我们假设）"
+  },
+  "predicates": [
+    {
+      "id": "has_property",
+      "zh": "具有性质",
+      "family": "attribution",
+      "semantics": "subject 具有 object 描述的属性/特性（轻量、可微、单通道、非平稳等），object 是性质而非数值。",
+      "direction": "subject → 性质",
+      "example_assertion": "SteelMesh-Net 是轻量卷积网络（参数量 1.2M）。",
+      "common_error": "把可测数值写成性质（应改用 has_value）；把'作者认为重要'写成对象性质。"
+    },
+    {
+      "id": "has_value",
+      "zh": "取值为",
+      "family": "attribution",
+      "semantics": "subject 的某个可测指标/配置取 object 给出的数值（含单位与口径）。数值必须来自原文，不得换算成未声明的单位。",
+      "direction": "subject → 数值",
+      "example_assertion": "留出测试集 macro-F1 为 0.932。",
+      "common_error": "把多个指标塞进一个 object（应拆条）；单位或口径被悄悄换掉。"
+    },
+    {
+      "id": "uses_method",
+      "zh": "使用方法",
+      "family": "method",
+      "semantics": "subject（研究/系统/实验）采用 object 描述的方法、算法、流程、训练配方。",
+      "direction": "subject → 方法",
+      "example_assertion": "SteelMesh-Net 用 3×3 stem + 深度可分离块替换 ResNet-18 的 7×7 stem。",
+      "common_error": "把'比较对象'写成方法（ResNet-18 是 comparator，不是被使用的方法）；把方法名与超参混在一条。"
+    },
+    {
+      "id": "uses_material",
+      "zh": "使用材料/数据",
+      "family": "method",
+      "semantics": "subject 使用 object 描述的数据集、样本、试剂、语料、硬件等输入材料。",
+      "direction": "subject → 材料",
+      "example_assertion": "该研究使用 WaferMap-6k（6,000 张 wafer map，2 条产线，2021–2023）。",
+      "common_error": "数据集与评测划分混为一条；把'用了公开数据'当材料（缺名称与规模）。"
+    },
+    {
+      "id": "evaluated_on",
+      "zh": "在…上评测",
+      "family": "method",
+      "semantics": "subject（方法/模型/结果）的评测发生在 object 描述的数据划分、任务或基准上。用于把'指标属于哪个评测口径'钉死。",
+      "direction": "subject → 评测集/基准",
+      "example_assertion": "所有数字都在 900 张图的留出测试集上报告，不在验证集上报告。",
+      "common_error": "省略评测集导致指标不可比；把训练集当评测集。"
+    },
+    {
+      "id": "outperforms",
+      "zh": "优于",
+      "family": "comparative",
+      "semantics": "subject 在 object 所声明的指标/口径上优于 comparator（comparator 写在 object 或 qualifiers.comparator）。差值必须来自原文。",
+      "direction": "优者 → 劣者",
+      "example_assertion": "SteelMesh-Net 在留出测试集上比 ResNet-18 高 1.3 个准确率点。",
+      "common_error": "缺比较对象或指标口径；把'统计不显著'写成 outperforms。"
+    },
+    {
+      "id": "underperforms",
+      "zh": "劣于",
+      "family": "comparative",
+      "semantics": "subject 在 object 所声明的指标/口径上劣于 comparator。用于保留原文自己承认的劣势。",
+      "direction": "劣者 → 优者",
+      "example_assertion": "SteelMesh-Net 在最稀有类上劣于基线（recall 0.71 vs 0.78）。",
+      "common_error": "只留优势条目、删掉劣势条目（属选择性摘录）。"
+    },
+    {
+      "id": "causes",
+      "zh": "导致",
+      "family": "causal",
+      "semantics": "原文明确主张 subject 导致 object（干预/机制/因果识别）。相关性、共变、时序先后都不够。",
+      "direction": "原因 → 结果",
+      "example_assertion": "原文明确否认'深度可分离块本身导致推理加速'。",
+      "common_error": "把 correlates_with / associated_with 升级成 causes——这是 V18 直接判失败的项。"
+    },
+    {
+      "id": "increases",
+      "zh": "提高",
+      "family": "causal",
+      "semantics": "subject（干预/条件/方法）使 object（指标）上升，且原文给出方向性主张；具体数值放 object 与 qualifiers.units。",
+      "direction": "干预 → 上升的指标",
+      "example_assertion": "macro-F1 从 0.914 提高到 0.932。",
+      "common_error": "把'数值更大'写成 increases 却不说被谁引起；方向与 decrease 反了。"
+    },
+    {
+      "id": "decreases",
+      "zh": "降低",
+      "family": "causal",
+      "semantics": "subject 使 object 下降（时延、误差、参数量、增益衰减等）。条件性下降必须在 qualifiers.conditions 里保留条件。",
+      "direction": "干预 → 下降的指标",
+      "example_assertion": "在缺陷簇多于 3 个的图上，增益降低到 0.2 个准确率点。",
+      "common_error": "把条件性下降写成无条件下降（丢限定）；把时延下降与准确率下降混为一条。"
+    },
+    {
+      "id": "associated_with",
+      "zh": "与…相关（共现/关联）",
+      "family": "associative",
+      "semantics": "两类量/现象在观测中共同变化或共同出现，原文未建立因果。只有观测关联时用这个，不用 causes/increases。",
+      "direction": "量/现象 ↔ 量/现象（弱方向）",
+      "example_assertion": "参数量与推理时延同部署成本相关，但测量只来自单一 GPU。",
+      "common_error": "加上'因此''说明'把它读成机制解释；丢掉原文的样本/设备限定。"
+    },
+    {
+      "id": "correlates_with",
+      "zh": "与…相关（统计相关）",
+      "family": "associative",
+      "semantics": "原文报告了统计相关（含相关系数或'强相关'措辞）。与原句中的'不构成因果'声明必须同时保留，可拆成两条断言。",
+      "direction": "变量 ↔ 变量（对称）",
+      "example_assertion": "缺陷密度与良率损失在产线间强相关（原文同时否认因果）。",
+      "common_error": "只留'强相关'、丢掉同一句的因果否认。"
+    },
+    {
+      "id": "part_of",
+      "zh": "是…的组成部分",
+      "family": "structural",
+      "semantics": "subject 在结构上属于 object（模块属于整体、章节属于文档、指标属于评测协议）。",
+      "direction": "部分 → 整体",
+      "example_assertion": "深度可分离块属于 stem 设计，不是独立的分类头。",
+      "common_error": "与 instance_of 混用（类属关系与结构组成是两件事）。"
+    },
+    {
+      "id": "instance_of",
+      "zh": "是…的实例/属于…类",
+      "family": "structural",
+      "semantics": "subject 是 object 这个类别/类型的一个实例（模型属于某类架构、数据集属于某类基准）。",
+      "direction": "实例 → 类",
+      "example_assertion": "SteelMesh-Net 是深度可分离卷积网络的一个实例。",
+      "common_error": "把'在某数据集上评测过'写成 instance_of。"
+    },
+    {
+      "id": "has_limitation",
+      "zh": "存在局限",
+      "family": "evaluative",
+      "semantics": "subject 存在 object 描述的局限/适用边界。优先用作者自陈的局限；作者没写就不要替作者编。",
+      "direction": "对象 → 局限",
+      "example_assertion": "该评测只覆盖单一数据集与单一 GPU，时延数字不能外推到其它硬件。",
+      "common_error": "把评审视角的批评写成作者局限；每篇都硬凑'样本量小'。"
+    },
+    {
+      "id": "defines",
+      "zh": "定义为",
+      "family": "definitional",
+      "semantics": "原文给出 subject 的定义/操作性界定，object 是定义内容。定义句常被误当结论，需单独成条。",
+      "direction": "被定义项 → 定义内容",
+      "example_assertion": "缺陷簇定义为经分箱后仍连通的失效 die 区域。",
+      "common_error": "把定义写成 finding；把作者自创术语当领域共识。"
+    },
+    {
+      "id": "supports",
+      "zh": "支持（证据→主张）",
+      "family": "evaluative",
+      "semantics": "subject（证据/结果）支持 object（主张/假设）。它描述的是论证关系，不是数值比较。",
+      "direction": "证据 → 主张",
+      "example_assertion": "准确率结果支持'更小 stem 在 64×64 输入上足够'这一主张。",
+      "common_error": "把 supports 当成'证明了'；忽略原文的 hedge。"
+    },
+    {
+      "id": "contradicts",
+      "zh": "与…矛盾/相反",
+      "family": "evaluative",
+      "semantics": "subject（观察/结果）与 object（预期/先前主张）相反或矛盾。用于保留原文自己承认的反预期结果。",
+      "direction": "观察 → 被推翻的预期",
+      "example_assertion": "与预期相反，更轻的模型在验证集上没有掉准确率。",
+      "common_error": "把'未达预期'与'与某文献矛盾'混为一条（后者需要文献标识）。"
+    }
+  ],
+  "forbidden_surfaces": [
+    "improves / enhances / boosts / 提升了（未说清被谁引起、哪个指标）→ 拆成 increases/has_value 并写清干预",
+    "is related to / 有关 → 需判定是 associated_with 还是 correlates_with，并保留原文的因果否认",
+    "affects / influences / 影响 → 未给机制与方向时不许用 causes；先记为 associated_with 或标 status=uncertain",
+    "proves / 证明了 → 证据强度不足以用 supports/contradicts 之上再加码；保留 modalality",
+    "significant / 显著 → 不是 predicate；显著性检验结果要落在 object 数值与 qualifiers.other"
+  ],
+  "counts": {
+    "total": 18,
+    "by_family": {
+      "attribution": 2,
+      "method": 3,
+      "comparative": 2,
+      "causal": 3,
+      "associative": 2,
+      "structural": 2,
+      "evaluative": 3,
+      "definitional": 1
+    }
+  },
+  "maintenance": "词表版本 1.0.0。新增 predicate 需同时改 scripts/nanopub_lib.py 的 VOCAB、本文件与本文件的计数，并重跑 scripts/selftest.py；只改文档会被 V12（predicate 在受控表）判失败。"
+}

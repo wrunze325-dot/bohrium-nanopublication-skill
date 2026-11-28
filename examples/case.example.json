@@ -1,0 +1,29 @@
+{
+  "schema": "nanopublication/input/v1",
+  "case_id": "example-synthetic-001",
+  "source": {
+    "source_id": "src:wafer-steelmesh-2025",
+    "title": "SteelMesh-Net: A Lightweight Convolutional Baseline for Wafer-Map Defect Classification",
+    "authors": ["A. Example", "B. Sample"],
+    "year": 2025,
+    "version": "synthetic-2025-11-27",
+    "version_type": "dataset_release",
+    "doi": null,
+    "arxiv": null,
+    "url": null,
+    "venue": "Synthetic Materials for Skill Self-Test",
+    "material_path": "examples/sample_source.md",
+    "sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147"
+  },
+  "coverage": {
+    "scope": "sections:1-7",
+    "included_sections": ["1. Abstract", "2. Background", "3. Data", "4. Method", "5. Results", "6. Discussion", "7. Limitations"],
+    "excluded_sections": ["Metadata (synthetic)", "This document is synthetic (notice)", "8. Conclusion"],
+    "reason": "元数据块与合成声明不含科研断言；结论段是普适表述，其实质内容已由 NP019 覆盖，故不重复抽取"
+  },
+  "nanopublications": [],
+  "conflicts": [],
+  "uncertainties": [],
+  "status": "success",
+  "status_reason": ""
+}

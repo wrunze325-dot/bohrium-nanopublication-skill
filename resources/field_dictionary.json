@@ -1,0 +1,236 @@
+{
+  "schema": "nanopublication/field-dictionary/v1",
+  "version": "1.0.0",
+  "scope": "字段字典：把 case.json（输入）与 result.json / nanopubs.json（输出）里每个字段写成可执行的填写规则。字段名与冻结契约逐字一致，本 Skill 不增删必填字段。脚本不读本文件（校验逻辑在 scripts/nanopub_lib.py 与 verify_nanopubs.py），本文件供人写、供人复核。",
+  "top_level": {
+    "schema": {
+      "zh": "文档类型标识",
+      "input": "nanopublication/input/v1",
+      "output": "nanopublication/result/v1",
+      "rule": "输入侧照抄 case.json 的取值；输出侧写 nanopublication/result/v1。不要自造第三套取值。"
+    },
+    "case_id": {
+      "zh": "案例标识",
+      "rule": "原样复制 case.json 的 case_id，不做大小写、空格或后缀改写；缺失时写 null 并在 uncertainties 里说明（V02 会查一致性）。"
+    },
+    "source": {
+      "zh": "被抽取的论文/材料",
+      "fields": {
+        "source_id": "本地稳定标识（如 src:wafer-steelmesh-2025）。它不是注册的 nanopublication URI，也不是 trusty URI。",
+        "title": "标题，照抄材料首页/元数据；查不到写 null。",
+        "authors": "作者姓名字符串数组，按原文顺序；作者列表超过 20 位可截断到 20 并写 'et al.'，但必须在 uncertainties 说明截断。",
+        "year": "出版年（整数）。预印本用首次发布年，并在 version_type 注明 preprint。",
+        "version": "材料的版本串（如 'v1'、'2024-03-11 preprint'、'publisher PDF of record'）。",
+        "version_type": "preprint | published | accepted_manuscript | dataset_release | unknown。",
+        "doi": "DOI 字符串（不带 https://doi.org/ 前缀也可，但要统一）。",
+        "arxiv": "arXiv 标识（如 '2401.01234'，不带 vN 也可，但需与 version 不冲突）。",
+        "url": "可复现获取的链接（出版社或 arXiv 落地页），不要填搜索结果页。",
+        "venue": "期刊/会议/仓库名；预印本可写 'arXiv'。",
+        "material_path": "本次实际读取的本地路径（如 /input/paper.pdf 或 /input/paper.md）。必须与真实文件一致。",
+        "sha256": "该 material_path 文件的 SHA-256（小写十六进制）。用于把断言钉死到具体字节流。"
+      },
+      "rule": "identity 字段（title/authors/year/doi/arxiv/version）查不到就写 null，不要用记忆补；doi 离线只做格式核验（V21），不做在线存在性核验。"
+    },
+    "coverage": {
+      "zh": "本次覆盖范围（自我限定的边界）",
+      "fields": {
+        "scope": "本次实际处理的材料范围。推荐取值：full_text | sections:3-5 | abstract_only | figures_and_tables | custom。用 sections:a-b 这类可核对写法，别写'核心内容'。",
+        "included_sections": "实际读并抽取的章节标题数组，照抄原文标题。",
+        "excluded_sections": "明确排除的章节标题数组（如 References、Acknowledgements、Appendix）。",
+        "reason": "排除原因，写清是预算、范围还是材料问题（如 '附录为补充材料，超出本 case 的 coverage 要求'）。"
+      },
+      "rule": "coverage 是承诺，不是描述：写了 included_sections 就要真有断言覆盖它；excluded_sections 里的内容不得出现在 nanopublications 里。"
+    },
+    "nanopublications": {
+      "zh": "断言数组（主结果）",
+      "rule": "输入侧可以为空数组（表示待生成），也可以给种子条目作为范围提示——种子条目不得直接抄成结果。输出侧必须非空；status=success 时为空会被 V23 判失败。"
+    },
+    "conflicts": {
+      "zh": "材料内部冲突",
+      "item_fields": {
+        "conflict_group": "冲突组标识（如 'cg1'），与涉事断言的 conflict_group 对应。",
+        "claim_ids": "涉事断言 id 数组（≥2 条，否则不叫冲突）。",
+        "reason": "冲突内容与出处：哪两个数字/结论不一致、分别在哪（anchor_id 或章节）。",
+        "status": "unresolved（已发现未裁决）| resolved（已按材料优先级裁定）| accepted（接受并存，作为材料本身的已知分歧）。"
+      },
+      "rule": "冲突要么写进 conflicts 且相关断言 status=conflicted，要么两边都不写；只标一半会被 V22 抓。"
+    },
+    "uncertainties": {
+      "zh": "不确定项（缺字段、材料缺失、无法判断）",
+      "item_fields": {
+        "kind": "missing_field | unreadable_material | ambiguous_scope | ocr_uncertain | cross_language | offline_doi | other",
+        "detail": "具体缺什么/为什么不确定，写可复核的事实（'PDF 第 4 页无文字层'），不要写'可能有误'。",
+        "claim_ids": "受影响的断言 id 数组（可空）。",
+        "anchor_ids": "相关锚点 id 数组（可空）。"
+      },
+      "rule": "不确定不是免责声明：每条都要能指向具体字段/页面/断言，并尽量给 next_action。"
+    },
+    "status": {
+      "zh": "运行状态",
+      "values": {
+        "success": "coverage 范围内该抽的都抽了，核验无 blocking 失败。",
+        "partial": "有明确未覆盖范围、未裁决冲突或未修完的 major 项；必须在 status_reason 写清哪一块没做完。",
+        "failed": "材料不可读/无法解析/无可用证据，断言数组为空或不可信；status_reason 写原因与人工接管位置。"
+      },
+      "rule": "输入侧同一字段用于标注该 case 文件自身可用性（材料缺失→partial，材料不可读→failed）。宁写 partial，不写虚的 success（V23）。"
+    },
+    "status_reason": {
+      "zh": "状态理由",
+      "rule": "success 可为空串；partial/failed 必须给具体原因（缺哪节、哪条冲突未裁决、哪个后端不可用），不要复制模板句。"
+    }
+  },
+  "nanopublication_fields": {
+    "id": {
+      "zh": "断言标识",
+      "rule": "形如 NP001、NP002…（V04 正则 ^NP\\d{1,6}$）；本次运行内唯一。id 要与产生顺序稳定对应，重跑得到同一序列；不要用随机串或 UUID 冒充稳定 id。"
+    },
+    "assertion": {
+      "zh": "断言正文（语言随任务；未指定时中文）",
+      "rule": "一句话、一个关系、能独立判真假：读完这句不需要读上下文就知道'谁对谁做了什么/在什么条件下得到什么'。条件/样本/比较对象/单位写进 qualifiers；否定与情态在 polarity/modality 里，同时正文也不能与之矛盾。",
+      "bad": "'该方法效果更好'（缺对象、缺指标、缺条件）",
+      "good": "'在留出测试集上，SteelMesh-Net 的 top-1 准确率比 ResNet-18 高 1.3 个百分点'"
+    },
+    "claim_type": {
+      "zh": "断言类型",
+      "values": {
+        "finding": "研究结论/观察（作者对结果的解释或总结）",
+        "method": "方法、流程、实验设计、训练配方、评测协议",
+        "result": "具体的量化结果或指标取值",
+        "definition": "术语/指标/数据集的操作性定义",
+        "background": "背景、领域共识、他人工作（注意与本文结论区分）",
+        "limitation": "作者自陈的局限或适用边界",
+        "assumption": "作者明确声明的前提/假设（含未验证的假定）"
+      },
+      "rule": "一条断言只能一个类型。'背景 + 本文发现'混在一句里，拆成 background 与 finding 两条。"
+    },
+    "source_candidate_id": {
+      "zh": "来源候选 id",
+      "rule": "对应 make_candidates.py 产出的 candidates.md / candidates.jsonl 里的候选编号（CAND0001…，段内句序、全文顺序，一句一个候选）。用于证明断言是从真实候选演化来的，不是凭空生成；候选被拆成多条时，多条共享同一 candidate id。V05 会去 candidates.jsonl 核对这个 id 是否存在。"
+    },
+    "derived_from": {
+      "zh": "拆解来源链",
+      "rule": "字符串数组：上游候选 id（CAND0001…），单条断言的父句通常就是它唯一元素。用于回答'这条细断言是从哪个粗句拆出来的'；章节归属由 evidence.anchor_id 对应的 sid 体现，不必重复写。不要写空数组占位，也不要编造候选 id（V05 会核对）。"
+    },
+    "subject": {
+      "zh": "主体",
+      "fields": {
+        "text": "人读名称（尽量用原文术语的标准写法）",
+        "id": "本地实体 id（local:xxx）。前缀 local: 表示未注册的本地标识，不是全局 URI。"
+      },
+      "rule": "同一实体在全篇用同一 id；同义写法进 text 的别名或在 uncertainties 说明，不要一会 local:steelmesh_net 一会 local:SMNet。"
+    },
+    "predicate": {
+      "zh": "关系（受控）",
+      "rule": "只能取 resources/predicate_vocabulary.json 的 18 个 id 之一（V12），方向 subject→object。相关不得写成因果（V18）。"
+    },
+    "predicate_surface": {
+      "zh": "原文关系措辞",
+      "rule": "复制原文表达该关系的词或短语（replaces / falls / 降低 / increases from…to）。中文释义的断言也可以保留英文 predicate_surface，便于 V11 回查原文。"
+    },
+    "object": {
+      "zh": "客体",
+      "fields": {
+        "text": "人读名称或数值表述（带单位）",
+        "id": "本地实体 id；纯数值对象也要给 id（如 local:value_0.932），便于同值复用与比对"
+      },
+      "rule": "'优于基线'这类比较断言的 object 应是基线（或'基线在某指标上的取值'），指标口径写进 qualifiers。"
+    },
+    "qualifiers": {
+      "zh": "限定条件（最容易丢、最值钱的一块）",
+      "fields": {
+        "scope": "适用范围（'留出测试集'、'仅 64×64 输入'）",
+        "population": "样本/人群/类别范围（'六类缺陷'、'最稀有类'）",
+        "conditions": "让结论成立的条件（'>3 个缺陷簇时增益降到 0.2'、'同一训练配方'）",
+        "comparator": "比较对象（'ResNet-18'），比较类断言必填（V17）",
+        "time": "时间/时期（'2021–2023 采集'）",
+        "location": "地点/产线/机构（'两条产线'）",
+        "units": "单位与口径（'accuracy points'、'ms/wafer'）",
+        "other": "以上装不下的限定（'作者明确否认因果'、'单卡测量'、'标注一致性未测'）"
+      },
+      "rule": "限定必须跟着它限定的那条断言走，不能留在父断言里让子断言'裸奔'；空字段写 null 或省略，别写 'N/A' 充数。"
+    },
+    "polarity": {
+      "zh": "极性",
+      "values": ["affirm", "negate", "unknown"],
+      "rule": "两条都要满足：（1）原文的 not / never / did not / 未 / 不 / 无法 必须在 polarity 里体现（V14）；（2）polarity=negate 要求证据或断言里确实有否定线索，polarity=affirm 则要求证据与断言都不含否定线索。实务做法：若主关系是肯定的、只是附带一句否定（如 never on the validation split），quote 只取肯定半句、把否定写进 qualifiers.other；若否定就是这条断言的内容（如 did not lose accuracy），则 polarity=negate 并在断言正文里写清被否定的对象。'原文没提'是 unknown，不是 negate。"
+    },
+    "modality": {
+      "zh": "情态",
+      "values": ["asserted", "hedged", "hypothesis"],
+      "rule": "may/might/could/suggest/可能/提示 → hedged；hypothesize/假设 → hypothesis。不许把 hedged 写成 asserted（V15）。"
+    },
+    "evidence": {
+      "zh": "证据（最小充分连续原文）",
+      "item_fields": {
+        "anchor_id": "parse_paper.py 产出的锚点 id（段落/图表锚），必须真实存在（V05）。",
+        "page": "该锚点所在页码，与 anchors.csv 一致（V06）。",
+        "quote": "从锚点原文复制的连续片段，不许拼接、不许翻译、不许改标点（V07）。",
+        "support": "direct（直接陈述该关系）| indirect（需要一步推理，如从表格数字算差值）| contradicts（该证据与该断言相反）",
+        "covers": "这段 quote 覆盖了断言的哪些要素。核心四角色是 subject / predicate / object / qualifier；需要更细时可写 number / condition / comparator / scope / population / time / location / unit / metric / evidence。数字、条件、比较对象默认归 qualifier；角色表之外的自造词只记提示（note），不判 blocking。",
+        "why_not_shorter": "为什么不能再短：再短会丢哪个要素（如'再短会丢掉 900 张图的评测集限定'）。>400 字符或跨多句时必须写且非空（V08 查）；短单句可以省略该键。",
+        "fig_table_ref": "若证据来自图表，写图表标识（如 'Table 2'、'Figure 3'）；正文句写 null。"
+      },
+      "rule": "先试一段连续原文；覆盖不全就加第二段（各自独立、各自连续，V09 查独立性），并在 covers/why_not_shorter 说明补了什么；仍不够 → status=uncertain 或写进 uncertainties，不许用常识补（V23）。"
+    },
+    "provenance": {
+      "zh": "来源追溯",
+      "fields": {
+        "source_id": "与顶层 source.source_id 一致（V03）",
+        "material_sha256": "与顶层 source.sha256 一致（V03）；换版本必须换 sha",
+        "extraction": "固定字面量 agent_assertion_extraction——表示'由 Agent 读原文抽取的断言'，不是人工审核过的登记记录"
+      },
+      "rule": "provenance 指向被抽取的论文与抽取动作；执行抽取的 Agent 归属属于发布信息层（社区 Nanopublication 的 publication info），不在本字段里硬塞。"
+    },
+    "confidence": {
+      "zh": "置信度（含依据，不许只给数字）",
+      "fields": {
+        "level": "high | medium | low",
+        "basis": "text_explicit | figure_caption | table_caption | cross_section_inference（V20 查枚举）",
+        "reason": "一句话说明为什么是这个等级（如'正文直接给出 1.3 个百分点，同句给了对比模型'）"
+      },
+      "rule": "level 必须由 basis 支撑：text_explicit 一般 high；table_caption 需要读者自己算差值 → medium；cross_section_inference → medium/low；figure_caption 若只给图不给数 → medium。"
+    },
+    "status": {
+      "zh": "断言状态",
+      "values": {
+        "asserted": "证据充分、条件齐全、无冲突，可以直接当结论用",
+        "uncertain": "证据不足/材料缺字段/需跨语言推断，保留但不冒充结论；理由进 uncertainties",
+        "conflicted": "与另一条断言或材料内另一处矛盾，进 conflicts 并共用 conflict_group"
+      },
+      "rule": "status 是诚实度开关：uncertain/conflicted 都必须能在 uncertainties 或 conflicts 找到对应条目。"
+    },
+    "conflict_group": {
+      "zh": "冲突组",
+      "rule": "status=conflicted 时必填，且与 conflicts[].conflict_group 对应；其它情况写 null。"
+    },
+    "dup_of": {
+      "zh": "重复指向",
+      "rule": "若本断言与已有断言三元组完全一致，必须写被重复者的 id（V19）；语义相近但不等价不算重复，不要滥用 dup_of 掩盖重复。"
+    }
+  },
+  "machine_vs_human": {
+    "machine_decidable": [
+      "锚点是否存在、页码是否一致（V05/V06）",
+      "quote 是否为单锚点内连续子串（V07）",
+      "quote 长度与 why_not_shorter 是否给出（V08）",
+      "predicate 是否在受控表、方向是否 subject→object（V12）",
+      "数字是否在证据或原文出现（V10）",
+      "否定词是否落在 polarity、情态是否被升级、条件与比较项是否保留（V14–V17）",
+      "相关是否被写成因果（V18）",
+      "精确重复三元组是否给了 dup_of（V19）",
+      "confidence.basis 是否合法（V20）",
+      "status=success 但断言为空（V23）",
+      "输出是否可稳定序列化、可解析（V24）"
+    ],
+    "human_required": [
+      "一条断言是否真的'独立可判真假'（拆得够不够细、有没有把两个关系粘在一起）",
+      "quote 是否'最小充分'（机器只知道它在原文里，不知道删掉后半句是否还充分）",
+      "中文 assertion 与英文原文是否语义等价（机器不判语义）",
+      "置信等级是否合理（basis 合法不等于 judgment 正确）",
+      "冲突裁决是否正确（材料优先级是学术判断）"
+    ]
+  },
+  "version_history": [
+    "1.0.0 — 与冻结契约同名同序；新增 conflicts 的 item 结构、uncertainties 的 kind 枚举、confidence.basis 四值。"
+  ]
+}
