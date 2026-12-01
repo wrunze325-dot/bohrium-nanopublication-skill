@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/wrunze325-dot/bohrium-nanopublication-skill/resources/result.schema.json",
+  "title": "nanopublication result.json (v4)",
+  "description": "assemble_result.py 产出的机器入口 result.json 的顶层结构。只约束稳定字段；additionalProperties 允许 true，便于后续版本/合同扩展。本 schema 不校验 nanopublications[] 内部的断言细节（那由 verify_nanopubs.py V01-V24 负责）。",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "string",
+      "description": "结果 schema 标识，例如 nanopublication/result/v1。"
+    },
+    "case_id": {
+      "type": "string",
+      "description": "原样来自输入 case.json 的 case_id，用于与平台/合同对齐。"
+    },
+    "task": {
+      "type": "string",
+      "description": "任务文本（来自 task.md 或 case.json 的 task）。"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["success", "partial", "failed"],
+      "description": "success=核验通过且导出成功；partial=有 major/待人工项或覆盖不全；failed=解析/抽取/核验失败，无可用断言。"
+    },
+    "status_reason": {
+      "type": "string",
+      "description": "status 的人读原因；failed/partial 时写清根因，success 时可为空串。"
+    },
+    "nanopublications": {
+      "type": "array",
+      "description": "断言/知识条目列表；failed 时为空数组，不伪造内容。",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_index": {
+      "type": "array",
+      "description": "证据索引：锚点/页码/quote/覆盖要素的汇总。",
+      "items": {
+        "type": "object"
+      }
+    },
+    "sources": {
+      "type": "object",
+      "description": "本次运行的输入材料与解析来源（input_files/primary/sha256/pages/backend 等）。"
+    },
+    "source_metadata": {
+      "type": "object",
+      "description": "论文级元数据（source_id/title/authors/year/version/doi/arxiv/url/venue 等，查不到为 null）。"
+    },
+    "source": {
+      "type": "object",
+      "description": "对外的来源摘要（与 source_metadata 对齐的稳定子集）。"
+    },
+    "verification": {
+      "type": "object",
+      "description": "verify_nanopubs.py 的机器报告：status/checks/overall/blocking_failures 等。"
+    },
+    "uncertainties": {
+      "type": "array",
+      "description": "不确定项/解析内核告警（含 kind 与说明）。",
+      "items": {
+        "type": "object"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "description": "材料内部冲突组；不擅自选边。",
+      "items": {
+        "type": "object"
+      }
+    },
+    "output_contract": {
+      "type": ["object", "null"],
+      "description": "输入 case.json 声明的输出合同（原样保留）。"
+    },
+    "contract_mapping": {
+      "type": "object",
+      "description": "合同字段 -> 由哪块满足的映射；非法/未映射条目要显式说明。"
+    },
+    "change_log": {
+      "type": "array",
+      "description": "本次组装的变更/步骤记录。",
+      "items": {
+        "type": ["object", "string"]
+      }
+    },
+    "next_actions": {
+      "type": "array",
+      "description": "给下一个环节/人工的下一步动作。",
+      "items": {
+        "type": ["string", "object"]
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "description": "交接信息：status=ready/partial/blocked、next_suggestion、takeover 等；blocked 时指向人工接管位置。"
+    },
+    "answer": {
+      "type": "string",
+      "description": "面向人的结果摘要（markdown 文本）。"
+    }
+  },
+  "required": [
+    "schema",
+    "case_id",
+    "status",
+    "status_reason",
+    "nanopublications",
+    "sources",
+    "source_metadata",
+    "source",
+    "verification",
+    "uncertainties",
+    "conflicts",
+    "contract_mapping",
+    "handoff",
+    "answer"
+  ],
+  "additionalProperties": true
+}
