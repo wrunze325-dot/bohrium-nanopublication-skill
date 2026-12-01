@@ -1,7 +1,7 @@
 # VALIDATION_MATRIX — V01–V24 × 33 个缺陷注入的覆盖表
 
 数据来源（不编造）：`scripts/selftest.py` 的 `dtest(...)`/`rec.expect(...)` 注册，以及本次实跑报告
-`work/v4_validate/selftest/selftest_report.json`（56/56）。缺陷注入的判定标准是
+`work/v5_validate/selftest/selftest_report.json`（56/56）。缺陷注入的判定标准是
 「只注入一个缺陷，断言**目标检查项**变红」，其余检查项可能同时变红，不计入覆盖。
 
 ## 1. V01–V24 检查项与缺陷覆盖
@@ -90,8 +90,8 @@ P17 takeover=handoff.takeover、P19/P22 作者/标记识别、P21 venue 噪声�
 1. **核验器消融**：对同一批注入分别关闭 V05/V07/V10/V21，重跑并统计漏抓率；当前只有「开着能抓」。
 2. **流程 A/B**：同一材料同一预算，比较「本 Skill 全链路」与「裸模型直接抽断言」的
    可核验率、回原文命中率、耗时；需预注册指标与双盲评审。
-3. **Skeleton 消融**：比较「先 assemble failed skeleton 再覆盖」与「最后一次性 assemble」的
-   中断可用率与失败可解释性（当前只有前者，没跑后者）。
+3. **中断产物消融**：比较「解析后先跑 assemble 落 failed result」与「最后一次性 assemble」的
+   中断可用率与失败可解释性（v5 的 SKILL 未把提前 assemble 写入执行路径，也没跑对照）。
 4. **谓词消融**：18 受控谓词 vs 自由谓词，统计 V12 违规率与人工可用性。
 5. **材料难度分层**：单栏/双栏/扫描/加密/多材料分层统计成功率（当前只有 2 篇可读 + 2 篇不可读）。
 6. **跨机器复现**：第二台机器/第二 Python 版本复跑 56 项自测与 18/18 幂等。

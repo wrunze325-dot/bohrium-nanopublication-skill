@@ -2,7 +2,7 @@
 
 只写**已实现的行为**（脚本里真有对应代码/本轮实测过）或明确标注**需人工**的项；不把「设计意图」写成「已验证」。
 状态口径：`result.status ∈ {success, partial, failed}`；`handoff.status ∈ {ready, partial, blocked}`。
-证据路径均相对仓库根目录，实测产物在 `work/v4_validate/`。
+证据路径均相对仓库根目录，实测产物在 `work/v4_validate/`（基线 122440 产物；v5 未改脚本，未重跑）。
 
 | # | 场景 | 信号（脚本输出） | 期望 `result.status` | `handoff` | 落盘文件 | 实现/验证状态 |
 |---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@
 | 5 | 缺 `result` 前置件（缺 `verification.json`；`result.json` 本身缺失=未跑 assemble） | 导出 `status=failed`；`assemble rc=2`，`status_reason` 含「verification.json 缺失：未核验的结果不能算成功」；`result.json` 不存在时只能重跑 assemble | `failed` | `blocked` | 仍写出 `nanopublications.jsonl` 等排错件（`export_nanopubs.py` 明确「可排错但不得 success」） | **已实现 + 已实测**（selftest F04）；`result.json` 缺失属未执行，**需重跑命令** |
 | 6 | 合同未知（`output_contract` 非标准/非法条目） | `contract_invalid_fields` 非空；`contract_mapping` 里逐项写 `why`（如「条目没有可识别字段名」「字段名重复」） | `success` 或 `partial` 由抽取与核验决定；非法条目**只记录、不阻塞、不静默丢** | 随状态 | `result.json`（`output_contract`/`contract_mapping`/`contract_invalid_fields`）、`report.md` | **已实现 + 已实测**（selftest P09–P11）；真实官方合同案例**未验证** |
 | 7 | 未知字段（合同/结果出现没见过的字段名） | 原字段名保留；无法映射的进 `_unmapped` 并在 `contract_mapping` 说明；不静默改名/丢字段 | `success`（不影响结构与核验时） | 随状态 | `result.json`（`contract_mapping` + `_unmapped`） | **已实现 + 已实测**（selftest P09：`mystery_field` 保留） |
-| 8 | 多材料 | `uncertainties` 含 `multiple_materials`（`count` + 后续文件名）；只解析主文档，其余**不静默合并** | 取决于主文档抽取与核验；通常 `success`/`partial` | 随状态（通常 `partial`） | `paper.json` 的 `uncertainties`、`result.json` 的 `sources.materials`/`uncertainties` | **已实现**（`parse_paper.py`）；v4 **未做多材料专项验收 → 是否补抽其余材料需人工决定** |
+| 8 | 多材料 | `uncertainties` 含 `multiple_materials`（`count` + 后续文件名）；只解析主文档，其余**不静默合并** | 取决于主文档抽取与核验；通常 `success`/`partial` | 随状态（通常 `partial`） | `paper.json` 的 `uncertainties`、`result.json` 的 `sources.materials`/`uncertainties` | **已实现**（`parse_paper.py`）；本包 **未做多材料专项验收 → 是否补抽其余材料需人工决定** |
 | 9 | 超长论文 / 预算不足 | 解析可成功但覆盖不全；`--max-pages` 截断或 `digest` 预算限制；Agent 在 `status_reason` 写清未覆盖章节 | `partial`（不写成 `success`） | `partial` | `result.json` 的 `coverage`/`status_reason`；已抽部分全部落盘 | **已实现（规范要求）+ 真实材料 partial 佐证**（attention/resnet 的 `status=partial`）；**未做超长论文专项压测 → 需人工** |
 | 10 | 大表 / 合并单元格 | 表格单元格并入正文或对不齐 → 相关数字无法绑定锚点，进入 `uncertainties`/`conflicts`（不硬抽） | `partial`（冲突未裁决时不冒充 success） | `partial` | `paper.json` 的 `tables`/`uncertainties`；`result.json` 的 `conflicts`/`status_reason` | **已观察**（attention 表 2 冲突 cg1、resnet Table 6 未对齐）；**无专门测试 → 需人工/后续表格解析** |
 | 11 | 双栏 / 跨栏 / 跨页 | `uncertainties` 含 `multi_column`（栏数与说明）；多栏段落按阅读顺序合并；可能伴随 `kernel:garbled_text` | 正常继续；覆盖不全时 `partial` | 随状态 | `paper.json` 的 `layout`/`uncertainties`；`result.json` 的 `uncertainties` | **已实现 + 真实双栏佐证**（resnet 12 页双栏、763 段、partial） |

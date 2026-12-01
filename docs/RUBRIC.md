@@ -11,6 +11,7 @@
 - **不预测任何分数**，也不把维度满分乘系数分配成「预计得分」；官方每条计分点的具体权重未公开。
 - 表里的「计分点」是本包按公开维度自拟的**审计点名称**，不是官方评分表原文。
 - **自测 56/56 是本地自测，不是平台分**；`overall=1.0` 是机械比率，不是断言真值概率。
+- 证据路径 `work/v4_validate/` 为基线 122440 的实测产物（v5 未改 SKILL/scripts）；v5 重跑的自测/示例产物在 `work/v5_validate/`。
 - 本包**没有 baseline A/B**，因此不能声称「使用增益」；下表只写机制存在，不写增益成立。
 
 ## 实际效果（40 分，4 点）
@@ -28,7 +29,7 @@
 |---|---|---|---|
 | B1 | 安装即可用：CLI 包结构 + 30 秒上手 + 一条命令自测 | `README.md`「30 秒上手」；`SKILL.md` §0/§9；`scripts/selftest.py`（56/56，rc=0） | 在官方容器 `/skills/weekly-skill` 下的真实安装测试（本机用仓库相对路径）；平台 `/input` 布局实测 |
 | B2 | 端到端产物完整：`result.json` + JSONL/CSV/TriG + 合同映射 | `work/v4_validate/examples/out/`（18 件、合同 10/10、TriG 通过）；`scripts/export_nanopubs.py`、`scripts/assemble_result.py` | 官方真实 `output_contract` 案例的字段映射（只有示例 case 与合成 schema 变体） |
-| B3 | 省时降本机制：先落 failed skeleton 再覆盖、按 blocking 优先修、digest 省 token、异常处置表 | `SKILL.md` §0（新增 skeleton 步骤）、§5、§8、§10；`scripts/parse_paper.py` 的 digest/full 分离 | **无 baseline A/B 的时间/请求数对照**；900 秒预算下的实测耗时未做；不能声称「比未用前更快」 |
+| B3 | 省时降本机制：失败也落机器可读 result、按 blocking 优先修、digest 省 token、异常处置表 | `SKILL.md` §5、§8、§10；`scripts/parse_paper.py` 的 digest/full 分离 | **无 baseline A/B 的时间/请求数对照**；900 秒预算下的实测耗时未做；不能声称「比未用前更快」 |
 
 ## 创新（15 分，3 点）
 
@@ -50,7 +51,7 @@
 
 | # | 计分点 | 现有证据路径 | 仍缺的证据 |
 |---|---|---|---|
-| E1 | GitHub 发布与入口 URL | `GITHUB_URL.txt`（第 1 行仓库 URL，第 2 行 `SKILL.md`）；根 `README.md` 文件表 | **未验证**仓库可访问、内容与本包一致、tag/commit 存在（本机离线，仅写文件） |
+| E1 | GitHub 发布与入口 URL | `GITHUB_URL.txt`（第 1 行仓库 URL，第 2 行 `SKILL.md`）；根 `README.md` 文件表 | **未验证**仓库可访问；且 v5 未重新推送——仓库当前快照（commit 673c622a）是 v4 内容，SKILL 与 v5 不同，因此不能声称「仓库 = v5」（需重新推送后核验） |
 | E2 | 面向复核者的文档：证据卡/计分点/验证矩阵/失败矩阵 | `docs/EVIDENCE.md`、`docs/RUBRIC.md`、`docs/VALIDATION_MATRIX.md`、`docs/FAILURE_MATRIX.md`（本包新增） | 真实评审者使用反馈；文档与后续版本的同步机制 |
 | E3 | 标准与互操作：社区 nanopub 四图、18 受控谓词、JSONL/CSV 可解析 | `resources/predicate_vocabulary.json`（18 个）；`resources/nanopubs_template.json`；`nanopublications.trig/.jsonl/.csv`；`docs/METHOD.md` | 官方 nanopub 注册/签名/trusty URI（明确不做）；与第三方工具的实际交换测试 |
 
@@ -58,7 +59,7 @@
 
 | # | 计分点 | 现有证据路径 | 仍缺的证据 |
 |---|---|---|---|
-| G | 仓库地址与 Skill 入口（`SKILL.md`） | `GITHUB_URL.txt`：第 1 行 `https://github.com/wrunze325-dot/bohrium-nanopublication-skill`，第 2 行 `SKILL.md` | 仓库是否已推送/公开可访问、内容是否与 v4 包一致、是否有 tag/README 徽章——**本机无法联网核实，不作声明** |
+| G | 仓库地址与 Skill 入口（`SKILL.md`） | `GITHUB_URL.txt`：第 1 行 `https://github.com/wrunze325-dot/bohrium-nanopublication-skill`，第 2 行 `SKILL.md` | 仓库是否已推送/公开可访问、内容是否与 v5 包一致（v5 未推送，仓库快照为 v4）——**本机未联网核实，不作声明** |
 
 ## 一句话总结
 

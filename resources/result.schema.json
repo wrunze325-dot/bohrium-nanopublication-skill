@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/wrunze325-dot/bohrium-nanopublication-skill/resources/result.schema.json",
-  "title": "nanopublication result.json (v4)",
+  "title": "nanopublication result.json (v5)",
   "description": "assemble_result.py 产出的机器入口 result.json 的顶层结构。只约束稳定字段；additionalProperties 允许 true，便于后续版本/合同扩展。本 schema 不校验 nanopublications[] 内部的断言细节（那由 verify_nanopubs.py V01-V24 负责）。",
   "type": "object",
   "properties": {

@@ -32,6 +32,26 @@
     "material_path": "examples/sample_source.md",
     "sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147"
   },
+  "sources": {
+    "input_files": [
+      "examples/sample_source.md"
+    ],
+    "primary": "examples/sample_source.md",
+    "sha256": "8b2fe66e7a6b79d912599d44eb5b793a8ecfbe9af5aac1c3a8b9c80c3ad95147",
+    "pages": 1,
+    "kind": "markdown",
+    "materials": [
+      "examples/sample_source.md"
+    ],
+    "note": "示例：输入为合成 Markdown（examples/sample_source.md），不是真实案例材料"
+  },
+  "source_metadata": {
+    "source_id": "SRC1",
+    "title": "synthetic example",
+    "authors": [],
+    "year": null,
+    "note": "示例：合成元数据，不是真实论文的书目信息"
+  },
   "coverage": {
     "scope": "sections:1-7",
     "included_sections": [
@@ -447,6 +467,7 @@
   ],
   "status": "partial",
   "status_reason": "示例只截取 20 条中的 6 条（NP009/NP011/NP012/NP016/NP019/NP020）用于展示结果结构；完整 20 条见 examples/nanopubs.example.json。本文件是合成示例，不是任何正式案例的结果。",
+  "answer": "合成示例，不是正式案例输出。",
   "contract_mapping": {
     "nanopublications": {
       "satisfied": true,

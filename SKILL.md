@@ -22,6 +22,37 @@ description: "把一篇真实科研论文拆成可核验的科研断言（nanopu
 
 ---
 
+## Workflow
+
+1. **解析**：`python3 scripts/parse_paper.py --input /input --out "$WORK"`；先读 `digest.md` 与 `candidates.md`，不从标题、领域或文件名猜论文内容。
+2. **候选**：`make_candidates.py` 产出带锚点与数字的 `CAND0001…`；断言只从候选句与原文锚点来。
+3. **拆解**：一条断言一个关系；条件、样本、比较对象、否定、情态分别跟着各自的断言走（§1）。
+4. **证据**：从锚点复制最小连续原文，不改写、不拼接；跨图表拆成两条 evidence 并降低 support。
+5. **落盘**：先写能确定的 5–8 条 partial 到 `nanopubs.json` 并立刻落盘，再迭代；不攒到最后（§5）。
+6. **核验**：每补一批就跑 `verify_nanopubs.py`（0=pass / 1=partial / 2=fail），按 blocking → major 修（§7）。
+7. **导出**：`export_nanopubs.py` + `assemble_result.py --case /input/case.json`，`result.json` 保留 `case_id` 与 `output_contract` 全部字段（§5）。
+
+## Validation
+
+1. `verify_nanopubs.py` 的 V01–V24 全跑：blocking 必须清零，否则不得交付 `success`（§7）。
+2. 锚点真实存在、页码落在锚点区间、quote 在单锚点内连续命中（V05–V07）；数字保真（V10）。
+3. 否定、情态、条件、比较项不得在拆解中丢失（V14–V17）。
+4. `predicate` 只用 18 个受控关系且方向为 subject→object（V12）；相关不得写成因果（V18）。
+5. 精确重复三元组须给 `dup_of`（V19）；`status` 必须诚实，`success` 时断言非空（V23）。
+6. `export_nanopubs.py` 做 TriG 四图 T01–T10 结构核验；JSON 仍是主入口。
+7. 交付前 60 秒自查：`case_id`、`status`、blocking 数、`contract_mapping` 是否一致（§10）。
+8. 本地回归：`python3 scripts/selftest.py`（`tests/selftest_report.json` 56/56）。
+
+## Failure modes
+
+1. 扫描件无文字层 / 加密或损坏 PDF：`status="failed"` 并写原因，不写断言（§8）。
+2. 找不到覆盖全部要素的连续原文：`status="uncertain"` + `uncertainties` 写明缺什么，不用常识补。
+3. 材料内部数字或结论冲突：`conflicts[]` + 涉事断言 `status="conflicted"`，不擅自选边。
+4. DOI / 年份 / 作者等字段缺失：写 `null` + `uncertainties.kind="missing_field"`，不猜不补。
+5. 超长论文或预算不足：交付诚实的 `status="partial"` + `status_reason`，已抽部分照常落盘。
+6. 失败也要留产物：`assemble_result.py` 在 `nanopubs.json` 缺失/损坏时输出 `status="failed"` 的 `result.json`。
+7. 语义正确性（quote 是否最小充分、中文断言是否等价、拆解粒度）机器不判，交付前必须人工确认（§11）。
+
 ## 0. 先读边界，再跑脚本（不要先写断言）
 
 输入在 `/input`：`case.json`（含 `case_id`、`source`、`coverage`、可能的 `output_contract`）、`task.md`、真实材料
@@ -34,10 +65,6 @@ mkdir -p "$WORK" "$OUT"
 
 python3 "$SKILL_DIR/scripts/parse_paper.py" --input /input --out "$WORK"   # ① 解析
 python3 "$SKILL_DIR/scripts/make_candidates.py" --work "$WORK"              # ② 候选句
-# ②.5 先落 failed skeleton：此刻还没有 nanopubs.json，assemble 会如实写 status="failed"
-#      （result.json 带 case_id/status/status_reason/handoff，不编内容），保证中断也有机器可读产物
-python3 "$SKILL_DIR/scripts/assemble_result.py" --work "$WORK" --out "$OUT" --case /input/case.json
-# ③ 写 $WORK/nanopubs.json 完成后再跑一次 assemble 覆盖这份 skeleton
 ```
 
 先读再写，顺序是：
@@ -49,14 +76,6 @@ python3 "$SKILL_DIR/scripts/assemble_result.py" --work "$WORK" --out "$OUT" --ca
 | 3 | `$WORK/digest.md` | 结构地图 + 摘要 + 图表清单 + 各节首末段（省 token，先读这个） |
 | 4 | `$WORK/candidates.md` | 候选句清单（`CAND0001…`）：已经带锚点与数字，是拆断言的原料 |
 | 5 | `$WORK/full.md`（按行区间） | 候选句上下文不足时补读；每段前有 `<!-- p045 p.3 body -->` |
-
-**Reviewer/Audit index**（复核者/审计者按需读，不是运行清单）：
-
-- `docs/EVIDENCE.md`：证据卡——56/56 自测、20 条示例、真实材料 verify 24/24 与 TriG T01–T10，逐项附产物路径与命令（本机验证，不是平台分数）。
-- `docs/RUBRIC.md`：按 40/25/15/10/10（+5 GitHub）的 16 个计分点，逐点列现有证据与仍缺证据，不预测分数。
-- `docs/VALIDATION_MATRIX.md`：V01–V24 与 33 个缺陷注入的覆盖表，标出覆盖空白；是缺陷覆盖矩阵，不是模型消融。
-- `docs/FAILURE_MATRIX.md`：12 类失败场景的信号 / 期望 `result.status` / handoff / 落盘文件。
-- `resources/result.schema.json`：`result.json` 的 JSON Schema（draft 2020-12），稳定字段 + `status` 枚举。
 
 **不许做的事**：不从领域标签、文件名、`case.json` 的 `title` 猜论文内容；不凭记忆补论文里没有的结论；
 解析失败时也要落盘一份说明失败原因的结果，而不是继续写断言。
